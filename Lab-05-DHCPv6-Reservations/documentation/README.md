@@ -298,16 +298,3 @@ The experiment demonstrated a DUID-based DHCPv6 address reservation using Kea 2.
 The first DHCPv6 allocation completed successfully. After reboot, CL used its preserved DHCPv6 client identity and lease state to confirm the same reserved address. The Wireshark packet list also displayed the client DUID and reserved IA Address in DHCPv6 Renew and Reply messages.
 
 The central result is that a client can receive a consistent DHCPv6 address reservation based on its DUID without manually configuring that global address on the client interface.
-
-## 13. Remaining Submission Items
-
-Before treating the laboratory as fully packaged for submission:
-
-- [ ] Save `DHCPv6-Reservation.pcapng` in [wireshark/](../wireshark/).
-- [ ] Add the expanded Wireshark Reply screenshot showing Client Identifier and IA Address.
-- [ ] Add full-resolution screenshots to [screenshots/](../screenshots/).
-- [ ] Repeat and capture the final R2 OSPFv3 neighbor and H1-to-ISP-LAB baseline checks.
-- [ ] Verify DHCP6's static `ens3` address survives a complete server reboot.
-- [ ] Export and reopen the native GNS3 project if required by the professor.
-
-Do not mark these remaining packaging checks as complete until the corresponding files and results are present.
