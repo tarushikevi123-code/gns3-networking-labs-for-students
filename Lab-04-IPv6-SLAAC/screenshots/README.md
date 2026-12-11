@@ -1,13 +1,22 @@
-# Screenshots and Evidence
+# Lab 04 – Screenshots and Evidence
 
-The following two latest evidence screenshots are committed directly to this directory:
+All screenshots listed below are committed to this folder (the topology image is in `topology/`). The main [Lab 04 README](../README.md) embeds the key screenshots, while the detailed guides explain the commands and observations.
 
-- `11-h2-static-address-and-isp-ping.webp`: H2 retains its static IPv6 address and successfully pings the ISP-LAB loopback.
-- `12-r2-final-ra-config.webp`: R2's correct RA prefix, RA interval, unsuppressed RA setting and passive OSPFv3 interface.
+| File | Evidence |
+|---|---|
+| `../topology/01-slaac-topology.png` | Full GNS3 SLAAC topology with R2, SW1, H2 and CL |
+| `02-cl-initial-state.png` | CL before SLAAC: no global address and no IPv6 default route |
+| `04-wireshark-ra-list.png` | Wireshark packet list filtered with `icmpv6.type == 134` |
+| `05-wireshark-ra-header.png` | RA header: source, destination, Hop Limit and Router Lifetime |
+| `06-wireshark-prefix-option.png` | Prefix Information Option: prefix, L/A flags and lifetimes |
+| `07-cl-slaac-address.png` | CL's generated global SLAAC address |
+| `08-cl-default-route-after-cleanup.png` | CL's default route learned from the RA |
+| `09-cl-to-r2-ping.png` | Successful CL-to-R2 IPv6 ping |
+| `10-cl-to-h1-ping.png` | Successful CL-to-H1 routed IPv6 ping |
+| `11-h2-static-address-and-isp-ping.webp` | H2 static address and successful H2-to-ISP-LAB ping |
+| `12-r2-final-ra-config.webp` | R2 final FRR configuration and RA interface status |
 
-The complete evidence bundle is available as `Lab-04-SLAAC-full-evidence.zip`. It contains all 11 screenshots and the original PCAPNG file. Extract it at the local repository root; the two screenshots listed above are already committed, while the earlier nine screenshots still need to be pushed.
+## Still to capture
 
-Still required before final submission:
-- A screenshot of the Router Lifetime = 0 experiment (A remains set, SLAAC address remains, default route is not learned from that RA).
-- Persistence verification after a controlled restart.
-- Final GNS3 project export, if required by the professor.
+- Router Lifetime = 0 test, with the Autonomous flag still set.
+- Persistence check after a controlled restart, if a screenshot is required for the final submission.
