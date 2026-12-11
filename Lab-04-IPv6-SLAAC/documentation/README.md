@@ -1,0 +1,1 @@
+# Laboratory Report\n\nThe final PDF report will be added here after the Router Lifetime = 0 experiment, H2 control-host verification and persistence checks are complete. The report will reference the README, Wireshark capture and numbered evidence screenshots.
