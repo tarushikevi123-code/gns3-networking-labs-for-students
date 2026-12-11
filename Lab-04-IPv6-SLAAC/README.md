@@ -139,8 +139,8 @@ The Prefix Information flags value `0xC0` is binary `11000000`:
 The A flag controls address autoconfiguration. It is separate from the RA header's Router Lifetime, which controls default-router eligibility.
 
 ### 5.4 CL's resulting address
+<img width="956" height="122" alt="image" src="https://github.com/user-attachments/assets/41f8a450-75a8-49b0-9f4b-3b63a25f7baf" />
 
-![CL SLAAC address](screenshots/07-cl-slaac-address.png)
 
 The observed global address is:
 
@@ -152,13 +152,8 @@ CL also retains its link-local address:
 
 ### 5.5 Default route learned through RA
 
-![CL default route after SLAAC](screenshots/08-cl-default-route-after-cleanup.png)
 
-The observed default route was:
-
-```text
 default via fe80::42:e9ff:feb0:6301 dev ens3 proto ra
-```
 
 The next hop is R2's link-local address on the client LAN. The `proto ra` marker identifies the route as learned through Router Advertisement processing.
 
