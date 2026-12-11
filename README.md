@@ -47,6 +47,17 @@ Each laboratory includes its own network topology, configurations, practical imp
 - Controlled source-IP spoofing in an isolated laboratory network.
 - Packet inspection using Wireshark and tcpdump.
 
+### Lab 04 – IPv6 Stateless Address Autoconfiguration (SLAAC)
+
+**Platform:** GNS3, QEMU, Debian 12, FRRouting (FRR), Wireshark
+
+- IPv6 Stateless Address Autoconfiguration (SLAAC).
+- Router Advertisement configuration and analysis.
+- Prefix Information Option, L/A flags and lifetimes.
+- Default-router discovery through Router Lifetime.
+- Debian 12 QEMU client configuration.
+- End-to-end IPv6 connectivity verification through the existing OSPFv3 network.
+
 ## Technologies and Tools
 
 - GNS3
