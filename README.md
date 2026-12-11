@@ -34,7 +34,7 @@ Each laboratory includes its own network topology, configurations, practical imp
 - Default route origination and withdrawal.
 - Routing failure experiments and troubleshooting.
 
-### Lab 04 – IPv6 Stateless Address Autoconfiguration (SLAAC)\n\n**Platform:** GNS3, QEMU, Debian 12, FRRouting (FRR), Wireshark\n\n- IPv6 Stateless Address Autoconfiguration (SLAAC).\n- Router Advertisement configuration and analysis.\n- Prefix Information Option, L/A flags and lifetimes.\n- Default-router discovery through Router Lifetime.\n- Debian 12 QEMU client configuration.\n- End-to-end IPv6 connectivity verification through the existing OSPFv3 network.\n\n### Lab 03 – Ethernet Frames, IPv4, ICMP, TTL and Spoofing
+### Lab 03 – Ethernet Frames, IPv4, ICMP, TTL and Spoofing
 
 **Platform:** GNS3, Linux, Python, Scapy, Wireshark
 
@@ -62,6 +62,7 @@ Each laboratory includes its own network topology, configurations, practical imp
 
 - GNS3
 - Docker
+- QEMU
 - Linux (Ubuntu / Debian)
 - IPv4 and IPv6
 - Static Routing
@@ -74,7 +75,7 @@ Each laboratory includes its own network topology, configurations, practical imp
 
 ## Repository Structure
 
-Each laboratory has a separate directory containing its topology files, configurations, scripts, screenshots and documentation.
+Each laboratory has a separate directory containing its topology files, configurations, scripts, screenshots, results and documentation.
 
 ## Project Status
 
