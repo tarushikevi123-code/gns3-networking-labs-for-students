@@ -130,7 +130,7 @@ Display filter:
 icmpv6.type == 134
 ```
 
-The captured packet showed:
+The submitted PCAPNG contains 17 captured Router Advertisement packets (110 bytes each). The decoded RA fields below were checked directly from the capture. A representative packet showed:
 
 | Field | Observed value |
 |---|---|
@@ -188,7 +188,7 @@ ping -6 -c 3 2001:db8:10:3::2
 
 Observed result: 3 packets transmitted, 3 received, 0% packet loss. The path traversed R2 and R1 before reaching H1.
 
-The earlier OSPFv3 baseline was recovered before this lab: R2 showed R1 and R4 as FULL neighbors, and R4 showed R2 as FULL. H1 also successfully reached the ISP-LAB loopback `2001:db8:ffff::1` with 0% packet loss.
+The earlier OSPFv3 baseline was recovered before this lab: R2 showed R1 and R4 as FULL neighbors, and R4 showed R2 as FULL. H1 also successfully reached the ISP-LAB loopback `2001:db8:ffff::1` with 0% packet loss.\n\n### 5.7 H2 Static Control-Host Verification\n\nH2 was restored on the shared Layer 2 switch and its saved startup script was executed. The observed interface address remained static: `2001:db8:10:2::10/64` on `eth0`. H2 successfully pinged the ISP-LAB loopback `2001:db8:ffff::1`: 3 packets transmitted, 3 received, 0% packet loss. This confirms that the original static control host remains functional alongside the new SLAAC client.
 
 ## 6. Protocol Analysis and Key Concepts
 
@@ -253,22 +253,36 @@ icmpv6.type == 134
 
 ## 8. Evidence and Screenshots
 
-Add the original screenshots to `screenshots/` using the filenames below. Do not substitute recreated terminal output for real captures.
+The actual Router Advertisement capture and the two latest configuration/control-host screenshots are committed directly to this directory. The earlier nine screenshots are supplied in the separate `Lab-04-SLAAC-screenshots.zip` bundle; extract that bundle at the local repository root, then commit and push the extracted files.
 
-| Filename | Evidence required | Status |
+| File | Evidence | Status |
 |---|---|---|
-| `topology/01-slaac-topology.webp` | Final GNS3 topology showing R2, SW1, H2 and CL | Captured; included in screenshot bundle |
-| `02-cl-initial-state.webp` | CL initial state before RA: no global address and no default route | Captured; included in screenshot bundle |
-| `03-r2-ra-config.png` | R2 eth1 configuration with correct prefix and RA enabled | Needed – capture final R2 config |
-| `04-wireshark-ra-list.webp` | Wireshark RA packets filtered with `icmpv6.type == 134` | Captured; included in screenshot bundle |
-| `05-wireshark-ra-header.webp` | RA header showing source, destination, Hop Limit and Router Lifetime | Captured; included in screenshot bundle |
-| `06-wireshark-prefix-option.webp` | Expanded Prefix Information Option showing prefix, L/A flags and lifetimes | Captured; included in screenshot bundle |
-| `07-cl-slaac-address.webp` | CL global SLAAC address and the observed SLAAC prefix | Captured; included in screenshot bundle |
-| `08-cl-default-route-after-cleanup.webp` | CL default route learned from RA after removal of the stale route | Captured; included in screenshot bundle |\n| `09-cl-to-r2-ping.webp` | Successful ping from CL to R2 | Captured; included in screenshot bundle |
-| `10-cl-to-h1-ping.webp` | Successful ping from CL to H1 | Captured; included in screenshot bundle |
-| `11-router-lifetime-zero.png` | Evidence that Router Lifetime = 0 while A remains set, address remains configured and no default route is learned from that RA | Not yet performed |
+| `topology/01-slaac-topology.webp` | Final GNS3 topology showing R2, SW1, H2 and CL | In screenshot ZIP bundle |
+| `screenshots/02-cl-initial-state.webp` | CL initial state before RA: no global address and no default route | In screenshot ZIP bundle |
+| `screenshots/04-wireshark-ra-list.webp` | Wireshark RA packets filtered with `icmpv6.type == 134` | In screenshot ZIP bundle |
+| `screenshots/05-wireshark-ra-header.webp` | RA header: source, destination, Hop Limit and Router Lifetime | In screenshot ZIP bundle |
+| `screenshots/06-wireshark-prefix-option.webp` | Expanded Prefix Information Option: prefix, L/A flags and lifetimes | In screenshot ZIP bundle |
+| `screenshots/07-cl-slaac-address.webp` | CL global SLAAC address | In screenshot ZIP bundle |
+| `screenshots/08-cl-default-route-after-cleanup.webp` | CL default route learned from RA after removal of the obsolete route | In screenshot ZIP bundle |
+| `screenshots/09-cl-to-r2-ping.webp` | Successful CL-to-R2 ping | In screenshot ZIP bundle |
+| `screenshots/10-cl-to-h1-ping.webp` | Successful CL-to-H1 ping | In screenshot ZIP bundle |
+| `screenshots/11-h2-static-address-and-isp-ping.webp` | H2 static IPv6 address and successful H2-to-ISP-LAB ping | Committed |
+| `screenshots/12-r2-final-ra-config.webp` | R2 final FRR configuration and RA interface status | Committed |
+| `wireshark/SLAAC-Router-Advertisement.pcapng` | Original packet capture containing 17 Router Advertisements | Committed |
+| `screenshots/13-router-lifetime-zero.webp` | Router Lifetime = 0 while A remains set; address remains configured and no default route is learned from that RA | Not yet performed |
 
 ## 9. Limitations and Remaining Work
+
+The main SLAAC mechanism has been demonstrated: CL generated a global IPv6 address from the R2-advertised prefix, learned a default route through RA, and reached R2 and H1 successfully. H2 was also verified as a static control host and successfully reached ISP-LAB.
+
+Before this laboratory can be considered fully complete, the following remain:
+
+1. Perform the Router Lifetime = 0 experiment while leaving the Autonomous flag enabled. Capture the RA and verify the address/default-route behaviour.
+2. Verify persistence after a controlled restart: R2 FRR configuration, CL sysctl/interface settings, and the resulting RA/SLAAC state.
+3. Extract the earlier screenshot bundle into the local repository and push those nine screenshot files to GitHub.
+4. Export the final GNS3 project/topology for this lab if required for submission.
+
+
 
 The main SLAAC mechanism has been demonstrated: CL generated a global IPv6 address from the R2-advertised prefix, learned a default route through RA, and reached R2 and H1 successfully.
 
@@ -292,4 +306,4 @@ It also provides practical experience with Debian Linux networking, FRRouting Ne
 **Portfolio:** Lab 04  
 **Platform:** GNS3 / QEMU / Debian 12 / FRRouting 10.5.1  
 **Protocol:** IPv6 / ICMPv6 Neighbor Discovery / SLAAC  
-**Status:** Main SLAAC mechanism verified; Router Lifetime zero case and final evidence packaging pending.
+**Status:** Main SLAAC mechanism, H2 control-host connectivity and RA packet capture verified; Router Lifetime zero case and persistence check pending.
