@@ -10,7 +10,8 @@ The new client, **CL-Debian12-1 (CL)**, is connected to the existing R2 host LAN
 
 ## 2. Topology
 
-![GNS3 SLAAC topology](topology/01-slaac-topology.png)
+<img width="1188" height="797" alt="image" src="https://github.com/user-attachments/assets/ee62e8e3-6c3b-4816-829f-a8e3d80d1c6f" />
+
 
 The experiment retains the existing R1–R2–R4–ISP-LAB OSPFv3 topology. The host-facing R2 interface is connected to SW1; H2 and the new CL client use separate switch ports.
 
