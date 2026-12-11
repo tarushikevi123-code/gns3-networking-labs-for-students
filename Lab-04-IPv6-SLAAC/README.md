@@ -36,10 +36,8 @@ The experiment reuses the existing R1–R2–R4–ISP-LAB OSPFv3 network. The di
 > **Interface naming:** The GNS3/Docker router uses `eth1` for the host-facing interface. The Debian 12 QEMU client in this implementation names its Ethernet interface `ens3`. Use the names reported by each device; do not assume the client interface is called `eth0`.
 
 ### Topology diagram
+<img width="1188" height="762" alt="image" src="https://github.com/user-attachments/assets/5a66d26a-47a8-420c-a7ee-58425a735c9f" />
 
-Add the final GNS3 topology screenshot here:
-
-`topology/slaac-topology.png`
 
 ## 4. IPv6 Addressing Plan
 
