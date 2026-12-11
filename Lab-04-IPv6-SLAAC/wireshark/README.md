@@ -1,0 +1,1 @@
+# Wireshark Captures\n\nSave the original capture as `SLAAC-Router-Advertisement.pcapng` in this directory. The capture should include ICMPv6 Router Advertisements from R2 on the CL–SW1 link. Useful display filter: `icmpv6.type == 134`. Add the Router Lifetime = 0 capture separately after running that experiment.
