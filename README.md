@@ -8,7 +8,7 @@ The laboratories focus on routing protocols, IPv6 networking, Ethernet frame ana
 
 Each laboratory includes its own network topology, configurations, practical implementation, testing procedures and technical documentation.
 
-## Completed Laboratories
+## Laboratories
 
 ### Lab 01 – IPv6 Static Routing
 
