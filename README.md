@@ -58,6 +58,19 @@ Each laboratory includes its own network topology, configurations, practical imp
 - Debian 12 QEMU client configuration.
 - End-to-end IPv6 connectivity verification through the existing OSPFv3 network.
 
+### Lab 05 – DHCPv6 Address Reservations
+
+**Platform:** GNS3, QEMU, Debian 12, Kea DHCPv6 Server, FRRouting (FRR), Wireshark
+
+- Managed DHCPv6 alongside the existing SLAAC configuration.
+- DHCPv6 client identification using DUID and IAID.
+- Kea DHCPv6 server configuration.
+- DUID-based IPv6 address reservation.
+- Verification of the first allocation and reboot persistence.
+- DHCPv6 packet inspection using Wireshark.
+
+**University manual:** Communication Systems – Laboratory 03, “DHCPv6: Address Reservations”. The repository uses Lab 05 to maintain its existing project numbering.
+
 ## Technologies and Tools
 
 - GNS3
@@ -79,7 +92,7 @@ Each laboratory has a separate directory containing its topology files, configur
 
 ## Project Status
 
-**3 completed laboratories; Lab 04 – IPv6 SLAAC is in progress.**
+**Labs 01–04 documented; Lab 05 – DHCPv6 Address Reservations is in progress.**
 
 Additional networking laboratories are being developed and will be added to this repository.
 
