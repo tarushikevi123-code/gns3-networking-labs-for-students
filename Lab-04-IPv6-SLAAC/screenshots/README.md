@@ -1,20 +1,13 @@
 # Screenshots and Evidence
 
-The screenshots captured during the practical work are provided in the separate `Lab-04-SLAAC-screenshots.zip` bundle. Extract the ZIP at the repository root so its `Lab-04-IPv6-SLAAC/` directory merges into this folder structure.
+The following two latest evidence screenshots are committed directly to this directory:
 
-The bundle includes the original captured evidence for:
-- GNS3 topology
-- CL initial IPv6 state
-- Wireshark RA packet list
-- RA header and Router Lifetime
-- Prefix Information Option (prefix, L/A flags and lifetimes)
-- CL SLAAC address
-- Default route after removing the obsolete on-link route
-- Successful CL-to-R2 and CL-to-H1 ping tests
+- `11-h2-static-address-and-isp-ping.webp`: H2 retains its static IPv6 address and successfully pings the ISP-LAB loopback.
+- `12-r2-final-ra-config.webp`: R2's correct RA prefix, RA interval, unsuppressed RA setting and passive OSPFv3 interface.
+
+The earlier nine screenshots are supplied in `Lab-04-SLAAC-screenshots.zip`. Extract the ZIP at the local repository root, then stage and push the extracted files.
 
 Still required before final submission:
-- A screenshot of R2's final `show running-config` and RA interface status.
-- The Router Lifetime = 0 experiment screenshot.
-- The original `.pcapng` capture (save it under `wireshark/`).
-- H2 static-address/control-host verification.
+- A screenshot of the Router Lifetime = 0 experiment (A remains set, SLAAC address remains, default route is not learned from that RA).
+- Persistence verification after a controlled restart.
 - Final GNS3 project export, if required by the professor.
