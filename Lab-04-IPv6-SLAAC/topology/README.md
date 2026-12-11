@@ -1,0 +1,1 @@
+Copy the final GNS3 topology screenshot to this directory as `01-slaac-topology.webp`. The topology should show R2 eth1 connected to SW1, with H2 and CL connected to separate switch ports. Keep the existing R1–R2–R4–ISP-LAB OSPFv3 network unchanged.
