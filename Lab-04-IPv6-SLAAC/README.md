@@ -130,7 +130,7 @@ Display filter:
 icmpv6.type == 134
 ```
 
-The submitted PCAPNG contains 17 captured Router Advertisement packets (110 bytes each). The decoded RA fields below were checked directly from the capture. A representative packet showed:
+The submitted PCAPNG contains 17 captured Router Advertisement packets (110 bytes each). The decoded RA fields below were checked directly from the complete capture. A representative packet showed:
 
 | Field | Observed value |
 |---|---|
@@ -257,15 +257,15 @@ The actual Router Advertisement capture and the two latest configuration/control
 
 | File | Evidence | Status |
 |---|---|---|
-| `topology/01-slaac-topology.webp` | Final GNS3 topology showing R2, SW1, H2 and CL | In screenshot ZIP bundle |
-| `screenshots/02-cl-initial-state.webp` | CL initial state before RA: no global address and no default route | In screenshot ZIP bundle |
-| `screenshots/04-wireshark-ra-list.webp` | Wireshark RA packets filtered with `icmpv6.type == 134` | In screenshot ZIP bundle |
-| `screenshots/05-wireshark-ra-header.webp` | RA header: source, destination, Hop Limit and Router Lifetime | In screenshot ZIP bundle |
-| `screenshots/06-wireshark-prefix-option.webp` | Expanded Prefix Information Option: prefix, L/A flags and lifetimes | In screenshot ZIP bundle |
-| `screenshots/07-cl-slaac-address.webp` | CL global SLAAC address | In screenshot ZIP bundle |
-| `screenshots/08-cl-default-route-after-cleanup.webp` | CL default route learned from RA after removal of the obsolete route | In screenshot ZIP bundle |
-| `screenshots/09-cl-to-r2-ping.webp` | Successful CL-to-R2 ping | In screenshot ZIP bundle |
-| `screenshots/10-cl-to-h1-ping.webp` | Successful CL-to-H1 ping | In screenshot ZIP bundle |
+| `topology/01-slaac-topology.webp` | Final GNS3 topology showing R2, SW1, H2 and CL | In full-evidence ZIP bundle |
+| `screenshots/02-cl-initial-state.webp` | CL initial state before RA: no global address and no default route | In full-evidence ZIP bundle |
+| `screenshots/04-wireshark-ra-list.webp` | Wireshark RA packets filtered with `icmpv6.type == 134` | In full-evidence ZIP bundle |
+| `screenshots/05-wireshark-ra-header.webp` | RA header: source, destination, Hop Limit and Router Lifetime | In full-evidence ZIP bundle |
+| `screenshots/06-wireshark-prefix-option.webp` | Expanded Prefix Information Option: prefix, L/A flags and lifetimes | In full-evidence ZIP bundle |
+| `screenshots/07-cl-slaac-address.webp` | CL global SLAAC address | In full-evidence ZIP bundle |
+| `screenshots/08-cl-default-route-after-cleanup.webp` | CL default route learned from RA after removal of the obsolete route | In full-evidence ZIP bundle |
+| `screenshots/09-cl-to-r2-ping.webp` | Successful CL-to-R2 ping | In full-evidence ZIP bundle |
+| `screenshots/10-cl-to-h1-ping.webp` | Successful CL-to-H1 ping | In full-evidence ZIP bundle |
 | `screenshots/11-h2-static-address-and-isp-ping.webp` | H2 static IPv6 address and successful H2-to-ISP-LAB ping | Committed |
 | `screenshots/12-r2-final-ra-config.webp` | R2 final FRR configuration and RA interface status | Committed |
 | `wireshark/SLAAC-Router-Advertisement.pcapng` | Original packet capture containing 17 Router Advertisements | Committed |
@@ -279,7 +279,7 @@ Before this laboratory can be considered fully complete, the following remain:
 
 1. Perform the Router Lifetime = 0 experiment while leaving the Autonomous flag enabled. Capture the RA and verify the address/default-route behaviour.
 2. Verify persistence after a controlled restart: R2 FRR configuration, CL sysctl/interface settings, and the resulting RA/SLAAC state.
-3. Extract the earlier screenshot bundle into the local repository and push those nine screenshot files to GitHub.
+3. Extract `Lab-04-SLAAC-full-evidence.zip` into the local repository and push the earlier nine screenshot files to GitHub.
 4. Export the final GNS3 project/topology for this lab if required for submission.
 
 
