@@ -1,0 +1,26 @@
+# SLAAC verification record
+
+## Verified in the observed run
+
+- R2 sent ICMPv6 Router Advertisements on eth1.
+- RA filter: `icmpv6.type == 134`.
+- RA source: `fe80::42:e9ff:feb0:6301`.
+- RA destination: `ff02::1`.
+- IPv6 Hop Limit: `255`.
+- Router Lifetime: `30 seconds`.
+- Prefix: `2001:db8:10:2::/64`.
+- Prefix Length: `64`.
+- Prefix flags: `0xC0` (L=1, A=1).
+- Valid Lifetime: `2592000 seconds` (30 days).
+- Preferred Lifetime: `604800 seconds` (7 days).
+- CL observed SLAAC address: `2001:db8:10:2:ea7:b4ff:fe2c:0/64`.
+- CL default route learned from RA through R2's link-local address.
+- CL ping to R2: 3/3 replies, 0% loss.
+- CL ping to H1: 3/3 replies, 0% loss.
+
+## Pending evidence
+
+- Router Lifetime = 0 experiment while A remains 1.
+- H2 static configuration and reachability after insertion of SW1.
+- Restart/persistence verification.
+- Original screenshot files and PCAPNG file committed to this directory.
