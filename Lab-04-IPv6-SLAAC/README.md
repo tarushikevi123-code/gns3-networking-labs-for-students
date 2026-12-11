@@ -257,15 +257,15 @@ Add the original screenshots to `screenshots/` using the filenames below. Do not
 
 | Filename | Evidence required | Status |
 |---|---|---|
-| `01-slaac-topology.webp` | Final GNS3 topology showing R2, SW1, H2 and CL | Captured |
-| `02-cl-initial-state.webp` | CL initial state before RA: no global address and no default route | Captured |
+| `topology/01-slaac-topology.webp` | Final GNS3 topology showing R2, SW1, H2 and CL | Captured; included in screenshot bundle |
+| `02-cl-initial-state.webp` | CL initial state before RA: no global address and no default route | Captured; included in screenshot bundle |
 | `03-r2-ra-config.png` | R2 eth1 configuration with correct prefix and RA enabled | Needed – capture final R2 config |
-| `04-wireshark-ra-list.webp` | Wireshark RA packets filtered with `icmpv6.type == 134` | Captured |
-| `05-wireshark-ra-header.webp` | RA header showing source, destination, Hop Limit and Router Lifetime | Captured |
-| `06-wireshark-prefix-option.webp` | Expanded Prefix Information Option showing prefix, L/A flags and lifetimes | Captured |
-| `07-cl-slaac-address.webp` | CL global SLAAC address and the observed SLAAC prefix | Captured |
-| `08-cl-default-route-after-cleanup.webp` | CL default route learned from RA after removal of the stale route | Captured |\n| `09-cl-to-r2-ping.webp` | Successful ping from CL to R2 | Captured |
-| `10-cl-to-h1-ping.webp` | Successful ping from CL to H1 | Captured |
+| `04-wireshark-ra-list.webp` | Wireshark RA packets filtered with `icmpv6.type == 134` | Captured; included in screenshot bundle |
+| `05-wireshark-ra-header.webp` | RA header showing source, destination, Hop Limit and Router Lifetime | Captured; included in screenshot bundle |
+| `06-wireshark-prefix-option.webp` | Expanded Prefix Information Option showing prefix, L/A flags and lifetimes | Captured; included in screenshot bundle |
+| `07-cl-slaac-address.webp` | CL global SLAAC address and the observed SLAAC prefix | Captured; included in screenshot bundle |
+| `08-cl-default-route-after-cleanup.webp` | CL default route learned from RA after removal of the stale route | Captured; included in screenshot bundle |\n| `09-cl-to-r2-ping.webp` | Successful ping from CL to R2 | Captured; included in screenshot bundle |
+| `10-cl-to-h1-ping.webp` | Successful ping from CL to H1 | Captured; included in screenshot bundle |
 | `11-router-lifetime-zero.png` | Evidence that Router Lifetime = 0 while A remains set, address remains configured and no default route is learned from that RA | Not yet performed |
 
 ## 9. Limitations and Remaining Work
@@ -277,7 +277,7 @@ Before this laboratory can be considered fully complete, the following remain:
 1. Perform the Router Lifetime = 0 experiment while leaving the Autonomous flag enabled. Capture the RA and verify the address/default-route behaviour.
 2. Confirm H2 remains statically configured and operational on the shared switch.
 3. Verify persistence after a controlled restart: R2 FRR configuration, CL sysctl/interface settings, and the resulting RA/SLAAC state.
-4. Save the Wireshark capture as `wireshark/SLAAC-Router-Advertisement.pcapng` and commit it to this directory. The screenshots already listed in the evidence table are being added separately.
+4. Save the Wireshark capture as `wireshark/SLAAC-Router-Advertisement.pcapng` and commit it to this directory. The numbered screenshots already captured in the conversation are supplied in a separate importable ZIP bundle; extract that bundle at the repository root.
 5. Export the final GNS3 project/topology for this lab if required for submission.
 
 ## 10. Learning Outcomes
