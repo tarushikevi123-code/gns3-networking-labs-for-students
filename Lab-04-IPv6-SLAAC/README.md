@@ -289,10 +289,9 @@ The main SLAAC mechanism has been demonstrated: CL generated a global IPv6 addre
 Before this laboratory can be considered fully complete, the following remain:
 
 1. Perform the Router Lifetime = 0 experiment while leaving the Autonomous flag enabled. Capture the RA and verify the address/default-route behaviour.
-2. Confirm H2 remains statically configured and operational on the shared switch.
-3. Verify persistence after a controlled restart: R2 FRR configuration, CL sysctl/interface settings, and the resulting RA/SLAAC state.
-4. Save the Wireshark capture as `wireshark/SLAAC-Router-Advertisement.pcapng` and commit it to this directory. The numbered screenshots already captured in the conversation are supplied in a separate importable ZIP bundle; extract that bundle at the repository root.
-5. Export the final GNS3 project/topology for this lab if required for submission.
+2. Verify persistence after a controlled restart: R2 FRR configuration, CL sysctl/interface settings, and the resulting RA/SLAAC state.
+3. Extract `Lab-04-SLAAC-full-evidence.zip` at the local repository root and push the earlier nine screenshots. The two latest screenshots and original PCAPNG are already committed.
+4. Export the final GNS3 project/topology for this lab if required for submission.
 
 ## 10. Learning Outcomes
 
