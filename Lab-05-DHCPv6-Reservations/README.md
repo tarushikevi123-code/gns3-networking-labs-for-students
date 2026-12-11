@@ -82,38 +82,6 @@ A Wireshark capture on the CL-to-Switch1 link, filtered with `udp.port == 546 ||
 
 The packet capture and final expanded-packet screenshots are to be added under [wireshark/](wireshark/) and [screenshots/](screenshots/).
 
-## 7. Remaining Evidence and Checks
-
-- Add the saved `.pcapng` capture and the expanded Reply packet screenshot.
-- Record the final baseline OSPFv3 and IPv6 connectivity checks.
-- Add the exported native GNS3 project if it is required for submission.
-- Confirm server and client configuration persistence after a complete project shutdown/start, not only a client reboot.
-
-Do not describe any of these remaining items as completed until their evidence has been saved.
-
-## 8. Repository Contents
-
-- [configurations/](configurations/) – Kea, R2 and client identity/configuration notes.
-- [documentation/](documentation/) – implementation and explanation.
-- [environment/](environment/) – software and VM environment.
-- [gns3-project/](gns3-project/) – native GNS3 project export.
-- [topology/](topology/) – topology diagram and interface mapping.
-- [wireshark/](wireshark/) – DHCPv6 packet capture.
-- [screenshots/](screenshots/) – practical evidence.
-- [results/](results/) – test records and conclusions.
-- [docker/](docker/) – reuse notes for existing Docker nodes.
-- [scripts/](scripts/) – helper scripts, if used.
-
-## 9. Learning Outcomes
-
-- Distinguish SLAAC address formation from managed DHCPv6 address assignment.
-- Explain the role of RA Managed and Autonomous flags.
-- Identify a DHCPv6 client using its DUID and IAID.
-- Configure a DUID-based reservation in Kea.
-- Inspect DHCPv6 messages and IA Address information in Wireshark.
-- Verify lease confirmation and address persistence after reboot.
-
----
 
 **Project Area:** IPv6 / DHCPv6 / Network Engineering  
 **University Manual:** Communication Systems – Laboratory 03  
