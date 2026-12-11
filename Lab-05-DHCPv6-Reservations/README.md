@@ -11,6 +11,8 @@ The reservation is associated with the client's DHCP Unique Identifier (DUID), n
 **Platform:** GNS3, QEMU, Debian 12, Linux, FRRouting, Kea DHCPv6 Server 2.2.0, ISC DHCP client and Wireshark.
 
 ## 2. Topology
+<img width="1205" height="785" alt="image" src="https://github.com/user-attachments/assets/722c787f-3485-4e20-b2ff-300ae9f0ba9f" />
+
 
 The lab reuses the existing R1–R2–R4–ISP-LAB routed network and the R2 client LAN. The existing Layer 2 switch is named **Switch1** in the GNS3 project; the university manual refers to this LAN switch as **SW2**.
 
