@@ -95,11 +95,13 @@ The submitted [original PCAPNG capture](wireshark/SLAAC-Router-Advertisement.pca
 
 ### 5.1 RA packet list
 
-![Wireshark Router Advertisement packet list](screenshots/04-wireshark-ra-list.png)
+<img width="1917" height="530" alt="Screenshot 2026-12-11 171740" src="https://github.com/user-attachments/assets/b45f6a71-0d32-433b-a418-c71b148c9008" />
+
 
 ### 5.2 Router Advertisement header
 
-![Expanded Router Advertisement header](screenshots/05-wireshark-ra-header.png)
+<img width="1012" height="522" alt="Screenshot 2026-12-11 145028" src="https://github.com/user-attachments/assets/2cfb9617-963b-4bbc-81bb-e4d5bddc645b" />
+
 
 | Field | Captured value | Explanation |
 |---|---|---|
@@ -115,7 +117,8 @@ The submitted [original PCAPNG capture](wireshark/SLAAC-Router-Advertisement.pca
 
 ### 5.3 Prefix Information Option
 
-![Expanded Prefix Information Option](screenshots/06-wireshark-prefix-option.png)
+<img width="947" height="260" alt="Screenshot 2026-12-11 145228" src="https://github.com/user-attachments/assets/769544c2-1bb9-4a22-aeb3-9a829a8df69c" />
+
 
 | Field | Captured value | Explanation |
 |---|---|---|
@@ -178,7 +181,8 @@ Command:
 ping -6 -c 3 2001:db8:10:2::1
 ```
 
-![Successful CL to R2 IPv6 ping](screenshots/09-cl-to-r2-ping.png)
+<img width="857" height="208" alt="Screenshot 2026-12-11 144440" src="https://github.com/user-attachments/assets/fbb33afe-5102-4400-b44e-6d15f71fa687" />
+
 
 **Observed result:** 3 packets transmitted, 3 received, **0% packet loss**.
 
@@ -200,7 +204,8 @@ Command:
 ping -6 -c 3 2001:db8:10:3::2
 ```
 
-![Successful CL to H1 IPv6 ping](screenshots/10-cl-to-h1-ping.png)
+<img width="702" height="208" alt="Screenshot 2026-12-11 144534" src="https://github.com/user-attachments/assets/8a79cdb6-a000-44d1-9c3e-65cf910b938f" />
+
 
 **Observed result:** 3 packets transmitted, 3 received, **0% packet loss**.
 
