@@ -14,7 +14,7 @@
 - Valid Lifetime: `2592000 seconds` (30 days).
 - Preferred Lifetime: `604800 seconds` (7 days).
 - CL observed SLAAC address: `2001:db8:10:2:ea7:b4ff:fe2c:0/64`.
-- CL default route learned from RA through R2's link-local address.
+- CL default route learned from RA: `default via fe80::42:e9ff:feb0:6301 dev ens3 proto ra` (R2's link-local next hop).
 - CL ping to R2: 3/3 replies, 0% loss.
 - CL ping to H1: 3/3 replies, 0% loss.
 
