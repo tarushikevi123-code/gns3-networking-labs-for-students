@@ -45,7 +45,8 @@ The CL global address is the exact address observed during this run. Its interfa
 
 The initial check showed that `ens3` was DOWN, with no global IPv6 address and no IPv6 default route.
 
-![CL initial state before SLAAC](screenshots/02-cl-initial-state.png)
+<img width="961" height="305" alt="image" src="https://github.com/user-attachments/assets/bc49a215-9033-4f7a-bdff-0c9d33b300ad" />
+
 
 The client was prepared as a host and enabled to receive RAs and perform autoconfiguration:
 
