@@ -164,7 +164,7 @@ The captured client state showed:
 
 - Global address: `2001:db8:10:2:ea7:b4ff:fe2c:0/64`.
 - Link-local address: `fe80::ea7:b4ff:fe2c:0/64`.
-- Default route learned through RA: `default via fe80::42:e9ff:fefb:6301 dev ens3 proto ra`.
+- Default route learned through RA: `default via fe80::42:e9ff:feb0:6301 dev ens3 proto ra`.
 
 The default route's next-hop link-local address is R2's address on the client LAN. The `proto ra` route attribute identifies the route as learned from a Router Advertisement.
 
@@ -257,16 +257,16 @@ Add the original screenshots to `screenshots/` using the filenames below. Do not
 
 | Filename | Evidence required | Status |
 |---|---|---|
-| `01-slaac-topology.png` | Final GNS3 topology showing R2, SW1, H2 and CL | Needed |
-| `02-cl-initial-state.png` | CL initial state before RA: no global address and no default route | Captured in chat; original file needed |
-| `03-r2-ra-config.png` | R2 eth1 configuration with correct prefix and RA enabled | Needed |
-| `04-wireshark-ra-list.png` | Wireshark RA packets filtered with `icmpv6.type == 134` | Captured in chat; original file needed |
-| `05-wireshark-ra-header.png` | RA header showing source, destination, Hop Limit and Router Lifetime | Captured in chat; original file needed |
-| `06-wireshark-prefix-option.png` | Expanded Prefix Information Option showing prefix, L/A flags and lifetimes | Captured in chat; original file needed |
-| `07-cl-slaac-address-route.png` | CL global SLAAC address and default route with `proto ra` | Captured in chat; original file needed |
-| `08-cl-to-r2-ping.png` | Successful ping from CL to R2 | Captured in chat; original file needed |
-| `09-cl-to-h1-ping.png` | Successful ping from CL to H1 | Captured in chat; original file needed |
-| `10-router-lifetime-zero.png` | Evidence that Router Lifetime = 0 while A remains set, address remains configured and no default route is learned from that RA | Not yet performed |
+| `01-slaac-topology.webp` | Final GNS3 topology showing R2, SW1, H2 and CL | Captured |
+| `02-cl-initial-state.webp` | CL initial state before RA: no global address and no default route | Captured |
+| `03-r2-ra-config.png` | R2 eth1 configuration with correct prefix and RA enabled | Needed – capture final R2 config |
+| `04-wireshark-ra-list.webp` | Wireshark RA packets filtered with `icmpv6.type == 134` | Captured |
+| `05-wireshark-ra-header.webp` | RA header showing source, destination, Hop Limit and Router Lifetime | Captured |
+| `06-wireshark-prefix-option.webp` | Expanded Prefix Information Option showing prefix, L/A flags and lifetimes | Captured |
+| `07-cl-slaac-address.webp` | CL global SLAAC address and the observed SLAAC prefix | Captured |
+| `08-cl-default-route-after-cleanup.webp` | CL default route learned from RA after removal of the stale route | Captured |\n| `09-cl-to-r2-ping.webp` | Successful ping from CL to R2 | Captured |
+| `10-cl-to-h1-ping.webp` | Successful ping from CL to H1 | Captured |
+| `11-router-lifetime-zero.png` | Evidence that Router Lifetime = 0 while A remains set, address remains configured and no default route is learned from that RA | Not yet performed |
 
 ## 9. Limitations and Remaining Work
 
@@ -277,7 +277,7 @@ Before this laboratory can be considered fully complete, the following remain:
 1. Perform the Router Lifetime = 0 experiment while leaving the Autonomous flag enabled. Capture the RA and verify the address/default-route behaviour.
 2. Confirm H2 remains statically configured and operational on the shared switch.
 3. Verify persistence after a controlled restart: R2 FRR configuration, CL sysctl/interface settings, and the resulting RA/SLAAC state.
-4. Add the original screenshot files and the saved `.pcapng` capture to this directory.
+4. Save the Wireshark capture as `wireshark/SLAAC-Router-Advertisement.pcapng` and commit it to this directory. The screenshots already listed in the evidence table are being added separately.
 5. Export the final GNS3 project/topology for this lab if required for submission.
 
 ## 10. Learning Outcomes
