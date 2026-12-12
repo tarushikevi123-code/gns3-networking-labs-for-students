@@ -9,4 +9,5 @@ The server addresses are:
 - NS2: `2001:db8:10:2::55/64`
 - Default gateway: `2001:db8:10:2::1`
 
-See [GNS3 project information](GNS3-project.md) for the portable project download and import notes.
+<img width="1280" height="771" alt="image" src="https://github.com/user-attachments/assets/32ac0dd2-3f02-4623-ba8e-93cf833de583" />
+
