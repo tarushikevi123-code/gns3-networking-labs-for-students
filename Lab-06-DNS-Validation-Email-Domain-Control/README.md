@@ -14,8 +14,8 @@ The laboratory also covers DNSSEC negative testing, SPF, DKIM, an offline DNS-01
 ## 2. Network Topology
 
 The existing R1–R2–R4 IPv6 network and OSPFv3 routing are retained. The DNS servers are connected to the service LAN through Switch1, with R2 providing the default gateway.
+<img width="1280" height="771" alt="image" src="https://github.com/user-attachments/assets/ec2d3af5-b570-4f95-9f1a-bef62fc34114" />
 
-![Lab 06 GNS3 topology](topology/topology.png)
 
 ## 3. IPv6 Addressing Plan
 
