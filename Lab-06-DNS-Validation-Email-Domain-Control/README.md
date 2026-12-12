@@ -55,7 +55,3 @@ The DNS-01 challenge used offline test values and did not issue a public certifi
 ## 7. GNS3 Project
 
 The portable GNS3 project is shared separately because of its file size. The download link and import instructions will be added to [GNS3 Project Information](topology/GNS3-project.md).
-
-## 8. Security Note
-
-Do not upload DNSSEC private keys, DKIM private keys, passwords or transfer tokens. Only public keys and non-secret configuration files should be included.
