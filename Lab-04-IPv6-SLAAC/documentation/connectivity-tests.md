@@ -2,16 +2,15 @@
 
 ## 1. Purpose of the Tests
 
-Two IPv6 ping tests were performed from the Debian 12 SLAAC client (CL):
+Three IPv6 connectivity tests were recorded:
 
-1. CL to R2's host-facing interface, `2001:db8:10:2::1`.
-2. CL to H1, `2001:db8:10:3::2`, which is in a different IPv6 /64 network.
+1. CL to R2's host-facing interface, `2001:db8:10:2::1`, to verify local-LAN reachability.
+2. CL to H1, `2001:db8:10:3::2`, to verify access to a different IPv6 /64 using the RA-learned default router.
+3. H2 to the ISP-LAB loopback, `2001:db8:ffff::1`, to confirm that the original statically addressed control host remains connected.
 
-The tests are deliberately different. The first confirms local IPv6 communication on the SLAAC LAN. The second confirms that CL can use the default router learned through Router Advertisement to reach a remote network routed by the existing OSPFv3 topology.
+CL is the SLAAC client. H2 is a separate static control host; its test does not represent a second SLAAC client.
 
 ## 2. Understand the Ping Command
-
-The command used in both tests is:
 
 ```bash
 ping -6 -c 3 <destination-IPv6-address>
@@ -19,14 +18,14 @@ ping -6 -c 3 <destination-IPv6-address>
 
 | Part | Explanation |
 |---|---|
-| `ping` | Sends ICMP Echo Request messages and waits for ICMP Echo Reply messages. |
+| `ping` | Sends ICMP Echo Request messages and waits for Echo Reply messages. |
 | `-6` | Uses IPv6. |
-| `-c 3` | Sends three Echo Requests, then stops. |
+| `-c 3` | Sends three requests, then stops. |
 | Destination | The IPv6 address being tested. |
 
-For a successful test, the reply lines show that each Echo Request received an Echo Reply. The summary reports the number transmitted, received and lost, followed by round-trip time statistics.
+The summary reports the number of packets transmitted, received and lost, followed by round-trip time (RTT) statistics. Linux displays the IPv6 Hop Limit in the ping reply line using the field name `ttl`.
 
-## 3. Test 1 – CL to R2
+## 3. Test 1 – CL to R2 (Local LAN)
 
 ### Command
 
@@ -34,41 +33,24 @@ For a successful test, the reply lines show that each Echo Request received an E
 ping -6 -c 3 2001:db8:10:2::1
 ```
 
-### Screenshot
+### Evidence
 
-![Successful IPv6 ping from CL to R2](../screenshots/09-cl-to-r2-ping.png)
+![CL-to-R2 local IPv6 ping](../screenshots/09-cl-to-r2-ping.png)
 
-### Observed output
+### Observed result
 
 - Destination: `2001:db8:10:2::1` (R2 eth1).
-- Three replies were received.
-- Each reply contained `64 bytes`.
-- Sequence numbers: `icmp_seq=1`, `icmp_seq=2`, `icmp_seq=3`.
-- Reported TTL/Hop Limit values: `64` for all three replies.
+- Three replies were received; each reply reported `64 bytes`.
+- Sequence numbers: `icmp_seq=1`, `icmp_seq=2`, and `icmp_seq=3`.
+- Reply Hop Limit shown by ping: `64`.
 - Packet summary: 3 transmitted, 3 received, 0% packet loss.
-- Reported RTT: min `1.420 ms`, average `15.196 ms`, max `41.996 ms`, mdev `18.952 ms`.
+- RTT min/average/max/mdev: `1.420 / 15.196 / 41.996 / 18.952 ms`.
 
-### Explain each part of the output
+R2's address is in the same `2001:db8:10:2::/64` as CL. The client reaches R2 directly through SW1. This test confirms local IPv6 reachability and Neighbor Discovery on the client LAN. It does not by itself prove that the default route or remote routing is operational.
 
-**Destination address:** `2001:db8:10:2::1` is R2's interface on the same /64 LAN as CL. CL reaches R2 directly through SW1. This test checks the local link, IPv6 Neighbor Discovery and IP-layer reachability.
+The first response was slower than the later responses, which increased the average RTT. This is a measurement from the earlier virtual-machine run, not a fixed property of the local network.
 
-**64 bytes:** This is the data size reported by the Linux ping utility for each Echo Reply. It is not the complete Ethernet frame size.
-
-**icmp_seq:** The sequence number identifies each probe/reply pair. Since `-c 3` was used, the test sends three probes numbered 1 to 3.
-
-**ttl=64:** The Linux ping output labels the field `ttl`; for an IPv6 packet this corresponds to the IPv6 Hop Limit. The reply is from the directly connected R2 interface, so no additional IP router hop is expected between CL and R2.
-
-**3 packets transmitted, 3 received:** All three probes got replies.
-
-**0% packet loss:** None of the three test probes were lost.
-
-**RTT min/avg/max/mdev:** These are the minimum, average and maximum round-trip times, plus the mean deviation reported by ping. The first response was much slower than the next two, which is why the average (`15.196 ms`) is higher than the later response times. Initial address resolution or virtual-machine scheduling can contribute to a slower first sample.
-
-### What this test proves
-
-The client can reach R2 on the local host LAN using its SLAAC-configured IPv6 interface. It is a local-link test; by itself, it does not prove that the default route or OSPFv3 path is working.
-
-## 4. Test 2 – CL to H1 Through the Routed Network
+## 4. Test 2 – CL to H1 (Routed Remote Network)
 
 ### Command
 
@@ -76,83 +58,81 @@ The client can reach R2 on the local host LAN using its SLAAC-configured IPv6 in
 ping -6 -c 3 2001:db8:10:3::2
 ```
 
-### Screenshot
+### Evidence
 
-![Successful IPv6 ping from CL to H1](../screenshots/10-cl-to-h1-ping.png)
+![New full-resolution CL-to-H1 ping output, captured 11 December 2026](../screenshots/13-cl-to-h1-ping-dec-11.webp)
 
-### Observed output
+### Observed result
 
 - Destination: `2001:db8:10:3::2` (H1).
-- Three replies were received.
-- Each reply contained `64 bytes`.
-- Sequence numbers: `icmp_seq=1`, `icmp_seq=2`, `icmp_seq=3`.
-- Reported TTL/Hop Limit values: `62` for all three replies.
+- Three replies were received; each reply reported `64 bytes`.
+- Sequence numbers: `icmp_seq=1`, `icmp_seq=2`, and `icmp_seq=3`.
+- Reply Hop Limit shown by ping: `62`.
 - Packet summary: 3 transmitted, 3 received, 0% packet loss.
-- Reported RTT: min `2.512 ms`, average `7.718 ms`, max `17.583 ms`, mdev `6.978 ms`.
+- RTT min/average/max/mdev: `2.512 / 7.718 / 17.583 / 6.978 ms`.
 
-### Why this test is more significant
-
-H1 is not on CL's local network:
-
-- CL belongs to `2001:db8:10:2::/64`.
-- H1 belongs to `2001:db8:10:3::/64`.
-
-Because the destination is outside CL's local /64, CL sends the packet to its default router. The default route was learned from R2's Router Advertisement:
+H1 belongs to `2001:db8:10:3::/64`, while CL belongs to `2001:db8:10:2::/64`. Since H1 is outside CL's directly connected network, CL sends the packet to its default router. The observed default route is:
 
 ```text
 default via fe80::42:e9ff:feb0:6301 dev ens3 proto ra
 ```
 
-The packet is then forwarded through the existing routed network (R2 to R1) to reach H1. The successful reply is consistent with the SLAAC client using the learned default router and with the existing OSPFv3 routing between the routers.
+The packet is then forwarded through the existing OSPFv3 network. The three successful replies confirm end-to-end IPv6 reachability to a remote prefix using the RA-learned default router.
 
-### Explain the output
+The reply Hop Limit of 62 is consistent with the routed return path in this topology. It is an observed value, not a stand-alone route trace. RTT values are specific to this virtual-lab run and may vary.
 
-**Destination address:** `2001:db8:10:3::2` is H1's IPv6 address on the R1-side host LAN.
+## 5. Test 3 – H2 to ISP-LAB (Static Control Host)
 
-**ttl=62:** The reply reached CL with a Hop Limit of 62. This is consistent with an initial Hop Limit of 64 being decremented by two router hops on the return path (H1 → R1 → R2 → CL, with the local CL segment not decrementing it). The reply's Hop Limit is evidence consistent with that path; the topology and routing configuration establish the expected path.
+H2 is not the SLAAC client. It remains configured statically with `2001:db8:10:2::10/64` on interface `eth0`.
 
-**3 transmitted, 3 received, 0% loss:** All three end-to-end test probes succeeded. This is evidence that CL can reach a remote IPv6 prefix, not just its directly connected router.
+### Command
 
-**RTT min/avg/max/mdev:** The minimum was `2.512 ms`, average `7.718 ms`, maximum `17.583 ms`, and reported mean deviation `6.978 ms`. These values describe round-trip latency in this particular virtual lab run; they are not fixed characteristics of IPv6 or OSPFv3.
+```bash
+ping -6 -c 3 2001:db8:ffff::1
+```
 
-### What this test proves
+### Evidence
 
-This is the end-to-end test of the SLAAC client. It demonstrates that:
+![New H2 IPv6 interface and ISP-LAB ping output, captured 11 December 2026](../screenshots/14-h2-ipv6-and-isp-ping-dec-11.webp)
 
-1. CL has a usable global IPv6 address on its local /64.
-2. CL has learned a default router through RA.
-3. CL can send traffic to a destination outside its local /64.
-4. The existing routed network can forward the traffic to H1 and return the replies.
+### Observed result
 
-## 5. Comparison of the Two CL Tests
+- H2 interface `eth0`: `2001:db8:10:2::10/64`.
+- Destination: ISP-LAB loopback `2001:db8:ffff::1`.
+- Three replies were received; each reply reported `64 bytes`.
+- Sequence numbers: `icmp_seq=1`, `icmp_seq=2`, and `icmp_seq=3`.
+- Reply Hop Limit shown by ping: `62`.
+- Packet summary: 3 transmitted, 3 received, 0% packet loss.
+- RTT min/average/max/mdev: `0.991 / 1.791 / 2.451 / 0.604 ms`.
 
-| Measurement | CL → R2 | CL → H1 |
-|---|---:|---:|
-| Destination | `2001:db8:10:2::1` | `2001:db8:10:3::2` |
-| Destination type | Local R2 interface | Remote host on another /64 |
-| Replies | 3 of 3 | 3 of 3 |
-| Packet loss | 0% | 0% |
-| Reply Hop Limit shown by ping | 64 | 62 |
-| Average RTT | 15.196 ms | 7.718 ms |
-| Main purpose | Local IPv6/ND reachability | Default-router and routed reachability |
+This is a control-host verification. It shows that H2's static IPv6 configuration and external reachability remained functional after SW1 and the new SLAAC client were added. It does not test SLAAC on H2.
 
-The average RTT in the first test is higher because its first response took 42.0 ms. This can happen in a virtualized environment and should not be interpreted as evidence that the local path is inherently slower than the routed path.
+## 6. Comparison of the Three Tests
 
-## 6. Relation to the SLAAC and RA Evidence
+| Test | Destination | Replies | Packet loss | RTT min / avg / max / mdev |
+|---|---|---:|---:|---|
+| CL → R2 | `2001:db8:10:2::1` | 3/3 | 0% | 1.420 / 15.196 / 41.996 / 18.952 ms |
+| CL → H1 | `2001:db8:10:3::2` | 3/3 | 0% | 2.512 / 7.718 / 17.583 / 6.978 ms |
+| H2 → ISP-LAB | `2001:db8:ffff::1` | 3/3 | 0% | 0.991 / 1.791 / 2.451 / 0.604 ms |
 
-The successful pings complement, but do not replace, the protocol evidence captured in Wireshark.
+The CL-to-R2 result comes from an earlier capture; the CL-to-H1 and H2-to-ISP-LAB results are from the 11 December 2026 captures. These RTT measurements were not recorded simultaneously and should not be compared as though they were measured under identical conditions.
+
+## 7. Relation to the SLAAC and RA Evidence
+
+The connectivity tests complement the protocol evidence captured in Wireshark:
 
 - The RA capture shows that R2 advertised `2001:db8:10:2::/64`.
 - The Prefix Information Option had the L and A flags set (`0xC0`).
 - CL generated its global IPv6 address from the advertised prefix.
 - CL's routing table showed a default route with `proto ra`.
-- CL to R2 confirms local LAN reachability.
-- CL to H1 confirms reachability beyond the local LAN using the learned default router and the existing OSPFv3 network.
+- CL to R2 confirms local-LAN reachability.
+- CL to H1 confirms reachability beyond the local LAN using the learned default router and existing OSPFv3 routing.
+- H2 to ISP-LAB independently confirms that the static control host retained external IPv6 connectivity.
 
-For the actual packet fields and lifetimes, see [the implementation guide](implementation-guide.md) and the [original Wireshark capture](../wireshark/SLAAC-Router-Advertisement.pcapng).
+For the captured packet fields and lifetimes, see the [implementation guide](implementation-guide.md) and the original [Wireshark PCAPNG capture](../wireshark/SLAAC-Router-Advertisement.pcapng).
 
-## 7. Conclusion
+## 8. Conclusion
 
-Both CL connectivity tests succeeded with 0% packet loss. The first test verified communication between the SLAAC client and R2 on their shared LAN. The second verified communication from CL to H1 in a different IPv6 prefix, demonstrating that the client could use its RA-learned default route and the existing routed IPv6 network.
+All three recorded connectivity tests succeeded with 0% packet loss. The CL-to-R2 test verifies local IPv6 reachability. The CL-to-H1 test provides the main end-to-end check that the SLAAC client can use the RA-learned default router to reach a remote IPv6 prefix through the existing OSPFv3 network. The H2-to-ISP-LAB test is an independent control-host check showing that static IPv6 connectivity remained operational.
 
-These results provide end-to-end evidence that the main SLAAC configuration was operational in this laboratory run.
+These tests verify the normal SLAAC configuration used in this laboratory run. The separate Router Lifetime = 0 experiment and persistence validation remain pending.

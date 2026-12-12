@@ -200,7 +200,7 @@ Command:
 ping -6 -c 3 2001:db8:10:3::2
 ```
 
-<img width="702" height="208" alt="Screenshot 2026-12-11 144534" src="https://github.com/user-attachments/assets/8a79cdb6-a000-44d1-9c3e-65cf910b938f" />
+![New CL-to-H1 ping output, captured 11 December 2026](screenshots/13-cl-to-h1-ping-dec-11.webp)
 
 
 **Observed result:** 3 packets transmitted, 3 received, **0% packet loss**.
@@ -233,7 +233,7 @@ The CL-to-R2 test checks local-link reachability. The CL-to-H1 test is the stron
 
 H2 remained configured statically with `2001:db8:10:2::10/64` on `eth0` and gateway `2001:db8:10:2::1`. It successfully pinged the ISP-LAB loopback `2001:db8:ffff::1`: 3 packets transmitted, 3 received, 0% packet loss.
 
-![H2 static IPv6 address and ISP-LAB ping](screenshots/11-h2-static-address-and-isp-ping.webp)
+![New H2 IPv6 and ISP-LAB ping output, captured 11 December 2026](screenshots/14-h2-ipv6-and-isp-ping-dec-11.webp)
 
 This confirms that adding SW1 and the new SLAAC client did not prevent the original statically addressed H2 from reaching the external test target.
 
