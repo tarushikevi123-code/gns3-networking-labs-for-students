@@ -11,8 +11,6 @@ This directory contains the non-secret BIND9 configuration and zone files for **
 | **Key Tags** | KSK `29064` (`flags 257`) / ZSK `59159` (`flags 256`) |
 | **Checkpoint `C4` Serial** | `2026121207` (`DNSSEC signed`) |
 
-> [!CAUTION]
-> **Security Boundary:** Never commit `/root/campus-keys/*.private`, DKIM private keys, passwords, or transfer tokens to this repository. Only public records and non-secret configuration files belong in `configurations/NS/`.
 
 ---
 
