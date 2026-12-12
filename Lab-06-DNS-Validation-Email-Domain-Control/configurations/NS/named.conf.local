@@ -1,0 +1,4 @@
+zone "campus.test" {
+    type master;
+    file "/etc/bind/campus.signed";
+};
