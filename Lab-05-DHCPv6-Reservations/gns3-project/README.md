@@ -1,7 +1,6 @@
-# Native GNS3 Project
+# Exported GNS3 Project
 
-Place the exported native GNS3 project archive or project file in this directory when the topology is ready for submission.
+The full portable project (`Lab-05-DHCPv6.gns3project`, ~2.20GB) exceeds GitHub's file size limit and is hosted on Google Drive:
 
-The project should include the existing routing topology, the client LAN switch, CL, and the DHCP6 QEMU guest. Verify that the required QEMU disks and any custom Docker images are available before sharing the project.
-
-**Status:** Native project export/re-open validation has not yet been added to this repository.
+* **Download:** (https://drive.google.com/file/d/1ceUGOKVZb5aPDTkf4bujinQeWDye-gkH/view?usp=sharing)
+* **How to open:** Download the `.gns3project` archive, then import it in GNS3 via **File → Import portable project...**.https]
