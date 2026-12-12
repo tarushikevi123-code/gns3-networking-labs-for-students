@@ -4,7 +4,7 @@
 
 This repository contains practical networking laboratories implemented using GNS3, Linux-based network nodes and Docker environments.
 
-The laboratories focus on routing protocols, IPv6 networking, Ethernet frame analysis, network troubleshooting and packet inspection.
+The laboratories focus on routing protocols, IPv6 networking, Ethernet frame analysis, DNS services, network security and packet inspection.
 
 Each laboratory includes its own network topology, configurations, practical implementation, testing procedures and technical documentation.
 
@@ -71,33 +71,41 @@ Each laboratory includes its own network topology, configurations, practical imp
 
 **University manual:** Communication Systems – Laboratory 03, “DHCPv6: Address Reservations”. The repository uses Lab 05 to maintain its existing project numbering.
 
+### Lab 06 – DNS Validation, Email and Domain Control
+
+**Platform:** GNS3, QEMU, Debian 12, BIND9, Unbound, ldns, OpenSSL, Python
+
+- Authoritative DNS configuration with BIND9.
+- DNSSEC zone signing and validation with Unbound.
+- DNSSEC negative tests using modified zone data and an incorrect trust anchor.
+- SPF sender-IP evaluation and DKIM message-integrity verification.
+- Offline ACME DNS-01 challenge demonstration.
+- DNS hosting migration from NS to NS2 while preserving DNSSEC validation.
+
+**University manual:** Communication Systems – Laboratory 05, “DNS: Validation, Email and Domain Control”. The repository uses Lab 06 to keep its portfolio numbering consistent.
+
 ## Technologies and Tools
 
-- GNS3
-- Docker
-- QEMU
+- GNS3, Docker and QEMU
 - Linux (Ubuntu / Debian)
 - IPv4 and IPv6
-- Static Routing
-- OSPFv3
+- Static Routing and OSPFv3
 - FRRouting (FRR)
-- Python
-- Scapy
-- Wireshark
-- tcpdump
+- BIND9 and Unbound
+- DNSSEC, SPF and DKIM
+- Python and Scapy
+- Wireshark and tcpdump
 
 ## Repository Structure
 
-Each laboratory has a separate directory containing its topology files, configurations, scripts, screenshots, results and documentation.
+Each laboratory has a separate directory containing its topology information, configurations, screenshots, results and documentation.
 
 ## Project Status
 
-**Labs 01–04 documented; Lab 05 – DHCPv6 Address Reservations is in progress.**
-
-Additional networking laboratories are being developed and will be added to this repository.
+Labs 01–04 are documented. Lab 05 (DHCPv6 Address Reservations) and Lab 06 (DNS Validation, Email and Domain Control) are maintained as separate laboratory projects.
 
 ---
 
-**Project Area:** Network Engineering / Routing & Switching / Network Analysis
+**Project Area:** Network Engineering / Routing & Switching / Network Services and Security
 
 **Platform:** GNS3
