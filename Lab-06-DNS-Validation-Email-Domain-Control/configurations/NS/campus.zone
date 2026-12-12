@@ -1,0 +1,20 @@
+$ORIGIN campus.test.
+$TTL 60
+
+@       IN SOA  ns1.campus.test. admin.campus.test. (
+                2026121207  ; Serial - Checkpoint C4
+                3600        ; Refresh
+                900         ; Retry
+                604800      ; Expire
+                60 )        ; Minimum TTL
+
+@       IN NS   ns1.campus.test.
+ns1     IN AAAA 2001:db8:10:2::53
+file    IN AAAA 2001:db8:10:2::60
+web     IN AAAA 2001:db8:10:2::70
+
+; SPF policy
+@       IN TXT  "v=spf1 ip6:2001:db8:10:2::60 -all"
+
+; DKIM public key (selector s1)
+s1._domainkey IN TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA02" "80EBT+WVFFZaOwBn061KMwA32iR4veLV42zwgiHKfQa6TfA8KG6lsISqZljvSwLL" "T3oeNIwQ05rHvU4MXaz0PhLX+8ypKWaf06BPo+RbwwOevMrpUTaHKUrEp8E+X44Y" "CAQPP1po2v3PIRsPIL1Z8HgM5jN+aDyeDbCvG1Pp96nLuPzci4vLlaowoH985WNy" "d8t/De1i0jGfL5Rfrv+47sFkirNTCzTDS0tS9pebQK0QgcWiDiLZOGPv62j2auMS" "whomJYA2mvXxltHYikPphxZMR6YUyodsK0Zec+g1nTYS6gLN6Wx/FiXuj3K0Jf9S" "Lb/pUU06Zcf0amYAQ8rwIDAQAB"
