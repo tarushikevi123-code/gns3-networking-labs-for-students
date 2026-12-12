@@ -200,7 +200,8 @@ Command:
 ping -6 -c 3 2001:db8:10:3::2
 ```
 
-![New CL-to-H1 ping output, captured 11 December 2026](screenshots/13-cl-to-h1-ping-dec-11.webp)
+<img width="702" height="208" alt="Screenshot 2026-12-11 144534" src="https://github.com/user-attachments/assets/1b9047fa-781d-49e3-8483-9d9244fa18aa" />
+
 
 
 **Observed result:** 3 packets transmitted, 3 received, **0% packet loss**.
@@ -233,33 +234,12 @@ The CL-to-R2 test checks local-link reachability. The CL-to-H1 test is the stron
 
 H2 remained configured statically with `2001:db8:10:2::10/64` on `eth0` and gateway `2001:db8:10:2::1`. It successfully pinged the ISP-LAB loopback `2001:db8:ffff::1`: 3 packets transmitted, 3 received, 0% packet loss.
 
-![New H2 IPv6 and ISP-LAB ping output, captured 11 December 2026](screenshots/14-h2-ipv6-and-isp-ping-dec-11.webp)
+<img width="962" height="457" alt="Screenshot 2026-12-11 150751" src="https://github.com/user-attachments/assets/2f2ebcb7-952f-49ce-abfd-8d94d67fdf6d" />
+
 
 This confirms that adding SW1 and the new SLAAC client did not prevent the original statically addressed H2 from reaching the external test target.
 
-## 8. Configuration and Detailed Documentation
 
-- [Detailed implementation guide](documentation/implementation-guide.md) – Debian preparation, R2 RA configuration, Wireshark fields, prefix flags and lifetimes.
-- [Connectivity tests and results](documentation/connectivity-tests.md) – explanation of both successful CL ping tests, including the individual output fields and RTT measurements.
-- [R2 FRR configuration](configurations/R2/frr.conf).
-- [CL Debian preparation script](configurations/CL/slaac-client.sh).
-- [Wireshark PCAPNG capture](wireshark/SLAAC-Router-Advertisement.pcapng).
-
-## 9. Remaining Work
-
-The main SLAAC mechanism, Router Advertisement packet analysis, H2 control-host check and both CL connectivity tests have been completed. The following remain before the entire laboratory can be marked fully complete:
-
-1. Perform the Router Lifetime = 0 experiment while leaving the Autonomous flag enabled; capture the RA and verify the address/default-route behaviour.
-2. Perform a controlled restart/persistence test for R2's FRR configuration and CL's interface/sysctl settings.
-3. Export the final GNS3 project if it is required for the professor's submission.
-
-## 10. Learning Outcomes
-
-This laboratory demonstrates the difference between IPv6 host address autoconfiguration and router discovery. It shows how ICMPv6 Router Advertisements carry Prefix Information and default-router information, and how the L and A flags, Router Lifetime and prefix lifetimes influence client behaviour.
-
-It also provides practical experience with Debian Linux networking, FRRouting Neighbor Discovery configuration, Wireshark packet inspection, and end-to-end IPv6 verification across an existing OSPFv3 network.
-
----
 
 **Course:** Computer Networks – IPv6 SLAAC  
 **Portfolio:** Lab 04  
