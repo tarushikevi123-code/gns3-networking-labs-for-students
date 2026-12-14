@@ -1,71 +1,65 @@
-# Lab 07 – File Access: WebDAV, SFTP and SMB
+# Lab 07 – File Access: WebDAV, SFTP, and SMB
 
-**University manual:** Laboratory 06 – File Access: WebDAV, SFTP and SMB  
-**Platform:** GNS3, Debian 12, Apache2, OpenSSH and Samba  
-**Starting checkpoint:** C4  
-**Completed checkpoint:** C5
+* University Manual – Laboratory 06 – File Access: WebDAV, SFTP and SMB
+* Platform – GNS3, Debian 12 / Ubuntu, Apache2, OpenSSH, and Samba
+* Starting Checkpoint – `C4`
+* Completed Checkpoint – `C5`
+
+---
 
 ## 1. Overview
 
-This laboratory extends the existing IPv6 network with a file server called FILE. Host-1 retrieves the same reference file using three protocols: WebDAV over HTTPS, SFTP over SSH and encrypted SMBv3.
+This laboratory extends the routed IPv6 campus network with a multi-protocol file server (`FILE`, `file.campus.test`). Using DNSSEC-validated name resolution, `Host-1` retrieves the same reference file across three authenticated, encrypted file transfer protocols:
 
-The server requires authentication and restricts file access to read-only operations.
+* WebDAV over HTTPS (`TCP/443`)
+* SFTP over SSH (`TCP/22`)
+* Encrypted SMBv3 (`TCP/445`)
+
+All three services enforce client authentication and restrict access to read-only operations.
+
+---
 
 ## 2. Network Topology
 
-The existing IPv6 routing and DNSSEC configuration from C4 are retained. FILE is connected to the service LAN through SW2, while Host-1 accesses it through the routed IPv6 network.
+The existing inter-subnet IPv6 routing and DNSSEC chain of trust from checkpoint `C4` are retained. `FILE`, `NS`, and `RES` reside on the service LAN (`2001:db8:10:2::/64`), while `Host-1` connects from the client LAN (`2001:db8:10:3::/64`) through `R1`.
 
-![Lab 07 topology](topology/topology.png)
+---
 
 ## 3. IPv6 Addressing Plan
 
-| Node | IPv6 address | Role |
-|---|---|---|
-| Host-1 | `2001:db8:10:3::2/64` | Client |
-| R1 | `2001:db8:10:3::1/64` | Client LAN gateway |
-| FILE | `2001:db8:10:2::60/64` | File server |
-| RES | `2001:db8:10:2::54/64` | DNSSEC-validating resolver |
-| R1 | `2001:db8:10:2::1/64` | Service LAN routing interface |
+| Node | IPv6 Address | Role |
+| :--- | :--- | :--- |
+| `Host-1` | `2001:db8:10:3::2/64` | Client workstation |
+| `R1` | `2001:db8:10:3::1/64` | Client LAN default gateway |
+| `R1` | `2001:db8:10:2::1/64` | Service LAN default gateway |
+| `NS` | `2001:db8:10:2::53/64` | Authoritative DNS server (`campus.test`, DNSSEC-signed) |
+| `RES` | `2001:db8:10:2::54/64` | Validating recursive DNSSEC resolver (`ad` flag enabled) |
+| `FILE` | `2001:db8:10:2::60/64` | Multi-protocol file server (`file.campus.test`) |
 
-Host-1 uses RES (`2001:db8:10:2::54`) for DNS resolution. FILE uses the service LAN gateway `2001:db8:10:2::1`.
+* `Host-1` uses `RES` (`2001:db8:10:2::54`) as its DNS resolver and routes via `2001:db8:10:3::1`.
+* `FILE` routes via the service LAN gateway `2001:db8:10:2::1`.
 
-## 4. Implementation
+---
 
-- Prepared the shared reference file at `/srv/course/proof.txt`.
-- Configured WebDAV over HTTPS with certificate-based server validation and HTTP authentication.
-- Configured SFTP over SSH using an Ed25519 client key.
-- Configured an encrypted SMBv3 share with guest access disabled and read-only permissions.
+## 4. Implementation Summary
+
+* Reference Dataset – Created `/srv/course/proof.txt` (`13` bytes, payload `C5 reference`) on `FILE` with read-only permissions (`0644`, owned by `root:root`).
+* WebDAV over HTTPS – Configured Apache2 (`mod_ssl`, `mod_dav`, `mod_dav_fs`) at `https://file.campus.test/dav/` with HTTP Basic Authentication and client-side TLS certificate pinning (`--cacert ~/file.crt`).
+* SFTP over SSH – Verified `FILE`'s ED25519 SSH host-key fingerprint out-of-band and configured passwordless public-key authentication using a dedicated Ed25519 client keypair (`~/.ssh/c5`).
+* Encrypted SMBv3 – Configured the `[course]` Samba share on `FILE` with `read only = yes`, `guest ok = no`, `valid users = reader`, and mandatory SMBv3 encryption (`server smb encrypt = required`).
+
+---
 
 ## 5. Verification
 
-All three protocols successfully transferred the same 13-byte file, containing `C5 reference`.
+All three protocols retrieved an identical copy of `/srv/course/proof.txt` (`13` bytes, `C5 reference`) using the DNSSEC-validated hostname `file.campus.test`:
 
-| Protocol | Port | Verification |
-|---|---:|---|
-| WebDAV / HTTPS | TCP 443 | PROPFIND returned 207; unauthenticated GET returned 401 |
-| SFTP / SSH | TCP 22 | Public-key authenticated file download |
-| SMBv3 | TCP 445 | File download succeeded; upload returned `NT_STATUS_ACCESS_DENIED` |
+| Protocol | Port | Verification Outcome |
+| :--- | :--- | :--- |
+| WebDAV / HTTPS | `TCP/443` | Authenticated `PROPFIND` returned `207 Multi-Status`; `GET` saved `dav.txt`; unauthenticated request returned `401 Unauthorized` |
+| SFTP / SSH | `TCP/22` | Verified server ED25519 host key; authenticated with `~/.ssh/c5` and downloaded `sftp.txt` |
+| SMBv3 | `TCP/445` | Negotiated `-m SMB3` with mandatory encryption; downloaded `smb.txt`; upload attempt (`put`) failed with `NT_STATUS_ACCESS_DENIED` |
 
-The SHA-256 hashes of the original file and all three downloaded copies matched:
+### SHA-256 Integrity Check
 
-```text
-8e148f2821aab72650dbe39cb38dec6f9aa5f06f967ec82285b125c7b93dee32
-```
-
-This confirms that the downloaded files are identical to the reference file. Server identity is verified separately using the TLS certificate and SSH host-key fingerprint.
-
-## 6. Repository Contents
-
-- [Documentation](documentation/README.md) – technical appendix and lab notes.
-- [Configurations](configurations/README.md) – non-secret server and client configurations.
-- [Evidence](evidence/README.md) – screenshots and verification evidence.
-- [Results](results/README.md) – test outcomes and SHA-256 comparison.
-- [Topology](topology/README.md) – network information and GNS3 project notes.
-
-## 7. GNS3 Project
-
-The portable GNS3 export will be shared separately if its size exceeds GitHub's normal file limits. Download and import instructions will be added to [GNS3 Project Information](topology/GNS3-project.md).
-
-## 8. Security Note
-
-Do not upload TLS private keys, SSH private keys, passwords, Samba credentials or other secrets. Include only public certificates, public keys and non-secret configuration files.
+The SHA-256 digests of `/srv/course/proof.txt` and all three client copies (`dav.txt`, `sftp.txt`, `smb.txt`) matched bit-for-bit:
