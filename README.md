@@ -84,6 +84,18 @@ Each laboratory includes its own network topology, configurations, practical imp
 
 **University manual:** Communication Systems – Laboratory 05, “DNS: Validation, Email and Domain Control”. The repository uses Lab 06 to keep its portfolio numbering consistent.
 
+### Lab 07 – File Access: WebDAV, SFTP and SMB
+
+**Platform:** GNS3, QEMU, Debian 12, Apache2, OpenSSH and Samba
+
+- WebDAV file access over HTTPS with certificate validation.
+- SFTP file transfer using SSH public-key authentication.
+- Encrypted SMBv3 read-only file sharing.
+- Authentication and denied-write verification.
+- SHA-256 comparison of files downloaded through all three protocols.
+
+**University manual:** Communication Systems – Laboratory 06, “File Access: WebDAV, SFTP and SMB”. The repository uses Lab 07 because Lab 06 is already assigned to the DNS laboratory.
+
 ## Technologies and Tools
 
 - GNS3, Docker and QEMU
@@ -102,7 +114,7 @@ Each laboratory has a separate directory containing its topology information, co
 
 ## Project Status
 
-Labs 01–04 are documented. Lab 05 (DHCPv6 Address Reservations) and Lab 06 (DNS Validation, Email and Domain Control) are maintained as separate laboratory projects.
+Labs 01–06 are documented or maintained in this repository. Lab 07 (File Access: WebDAV, SFTP and SMB) is being added.
 
 ---
 
