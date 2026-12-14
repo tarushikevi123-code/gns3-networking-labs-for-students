@@ -8,4 +8,5 @@ This lab starts from DNS checkpoint C4. FILE is connected to the service LAN thr
 - Client gateway: `2001:db8:10:3::1`
 - Server gateway: `2001:db8:10:2::1`
 
-Add the final GNS3 topology screenshot as `topology.png`.
+<img width="1197" height="747" alt="image" src="https://github.com/user-attachments/assets/43f1aee9-fcf8-48ec-889b-36fb998344a7" />
+
