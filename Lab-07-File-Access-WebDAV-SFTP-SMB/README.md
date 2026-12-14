@@ -20,6 +20,8 @@ All three services enforce client authentication and restrict access to read-onl
 ---
 
 ## 2. Network Topology
+<img width="1153" height="707" alt="image" src="https://github.com/user-attachments/assets/c6a85df5-71e9-4dad-8e99-5f336283d1fa" />
+
 
 The existing inter-subnet IPv6 routing and DNSSEC chain of trust from checkpoint `C4` are retained. `FILE`, `NS`, and `RES` reside on the service LAN (`2001:db8:10:2::/64`), while `Host-1` connects from the client LAN (`2001:db8:10:3::/64`) through `R1`.
 
