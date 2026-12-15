@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Lab 07 / Checkpoint C6 — Backend Server Configuration Script (Node: FILE)
+# Lab 08 / Checkpoint C6 — Backend Server Configuration Script (Node: FILE)
 # Node:
 #   FILE (2001:db8:10:2::60/64) : Debian 12 QEMU guest (systemd)
 # Role:
