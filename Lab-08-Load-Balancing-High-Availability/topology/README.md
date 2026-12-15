@@ -4,7 +4,8 @@ This lab starts from the saved C5 GNS3 project. Switch2 is cascaded from Switch1
 
 The service LAN is `2001:db8:10:2::/64`, with R2 at `2001:db8:10:2::1/64` as its default gateway. Host-1 remains on the client LAN `2001:db8:10:3::/64`.
 
-![Lab 08 topology](topology.png)
+<img width="1242" height="867" alt="image" src="https://github.com/user-attachments/assets/1e46ae83-ddcf-490b-8982-5c25cfaa8d4f" />
+
 
 ## Important addresses
 
@@ -14,4 +15,4 @@ The service LAN is `2001:db8:10:2::/64`, with R2 at `2001:db8:10:2::1/64` as its
 - LB1: `2001:db8:10:2::71/64`
 - LB2: `2001:db8:10:2::72/64`
 
-See [GNS3 project information](GNS3-project.md) for the C6 project export and import notes.
+.
