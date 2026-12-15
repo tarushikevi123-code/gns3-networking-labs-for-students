@@ -118,6 +118,7 @@ Each laboratory includes its own network topology, configurations, practical imp
 - FRRouting (FRR)
 - BIND9 and Unbound
 - DNSSEC, SPF and DKIM
+- HAProxy, Keepalived and VRRPv3
 - Python and Scapy
 - Wireshark and tcpdump
 
@@ -127,7 +128,7 @@ Each laboratory has a separate directory containing its topology information, co
 
 ## Project Status
 
-Labs 01–06 are documented or maintained in this repository. Lab 08 (Load Balancing and High Availability) is being added.
+Labs 01–07 are documented or maintained in this repository. Lab 08 (Load Balancing and High Availability) is being added.
 
 ---
 
