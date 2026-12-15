@@ -63,8 +63,7 @@ The appendix describes the VRRPv3 frontend failover procedure. It does not repor
 
 - [Documentation](documentation/README.md) – enhanced C6 technical appendix.
 - [Configurations](configurations/README.md) – HAProxy, Keepalived, backend, DNS and client notes.
-- [Evidence](evidence/README.md) – topology and test screenshots.
-- [Results](results/README.md) – round-robin, failure and regression test outcomes.
+
 - [Topology](topology/README.md) – switch expansion, addressing and GNS3 project information.
 
 ## 7. GNS3 Project
