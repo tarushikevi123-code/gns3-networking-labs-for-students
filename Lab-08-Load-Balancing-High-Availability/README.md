@@ -16,7 +16,8 @@ Keepalived uses VRRPv3 to manage ownership of the shared virtual IPv6 address (V
 
 The C5 topology is extended with a second Ethernet switch. Switch2 is connected to Switch1, and both load balancers are attached to the service LAN. The existing routers, DNSSEC resolver and FILE services remain in place.
 
-![Lab 08 GNS3 topology](topology/topology.png)
+<img width="1242" height="867" alt="image" src="https://github.com/user-attachments/assets/6ab92177-6a14-4b16-bf7f-33510acd20ac" />
+
 
 Host-1 sends requests to `http://web.campus.test:8080/`. HAProxy forwards them to H2 or FILE on TCP port `8081`.
 
