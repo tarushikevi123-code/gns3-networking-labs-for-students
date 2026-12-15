@@ -19,7 +19,8 @@ The main objective is to prove that traffic actually traverses the encrypted tun
 
 The C6 topology is retained. Host-1 is the initiator peer inside the campus network, while ISP-LAB is the responder peer. The tunnel runs over the existing routed IPv6 underlay.
 
-![Lab 09 WireGuard topology](topology/topology.png)
+<img width="1247" height="775" alt="image" src="https://github.com/user-attachments/assets/3f6e6b69-9393-4f6a-92f4-c29f44357d42" />
+
 
 The outer IPv6 path connects Host-1 to the ISP-LAB loopback. WireGuard carries the inner overlay traffic through the virtual interface `wg-lab`.
 
