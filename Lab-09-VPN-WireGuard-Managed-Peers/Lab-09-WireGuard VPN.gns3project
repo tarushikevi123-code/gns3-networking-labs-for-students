@@ -1,0 +1,17 @@
+## Download & Import the GNS3 Lab Project
+
+The exported GNS3 files for **Lab 09 (Checkpoint C7 — IPv6 WireGuard VPN)** are hosted on Google Drive:
+
+* **Download Folder:** [Lab 09 GNS3 Project Exports (Google Drive)](https://drive.google.com/drive/folders/16gEzmRmixzaHfIY75z-PvSHxFrj-CQ61?usp=sharing)
+
+| File | Size | Contents & When to Use |
+| :--- | :--- | :--- |
+| **`Lab-09-WireGuard VPN.gns3project`** | ~9.3 GB | **Full portable project archive** with all QEMU/Docker node images and saved snapshots bundled. Recommended for a plug-and-play setup with zero extra image imports. |
+| **`project.gns3`** | ~70 KB | **Lightweight topology definition only** (links, node layout, and annotations). Useful only if you already have the exact base QEMU/Docker appliances pre-installed in your GNS3 VM and want to inspect or rebuild the topology manually. |
+
+### How to Import in GNS3
+
+1. Download **`Lab-09-WireGuard VPN.gns3project`** from the Google Drive link above.
+2. Open GNS3 and select **File → Import portable project**.
+3. Choose the downloaded `.gns3project` file, select your **GNS3 VM** as the server, and finish the import.
+4. Once loaded, open **Edit → Manage snapshots** and restore **`C7`** (if not already active) to start with the verified WireGuard tunnel between `Host-1` and `ISP-LAB`.
