@@ -1,4 +1,3 @@
-# ISP-LAB – Responder Peer
 #!/usr/bin/env bash
 set -euo pipefail
 
