@@ -1,0 +1,10 @@
+# Add this job under the existing scrape_configs in
+# /etc/prometheus/prometheus.yml. Do not replace existing jobs.
+
+- job_name: 'file-netdata'
+  scrape_interval: 15s
+  metrics_path: /api/v1/allmetrics
+  params:
+    format: [prometheus]
+  static_configs:
+    - targets: ['[2001:db8:10:2::60]:19999']

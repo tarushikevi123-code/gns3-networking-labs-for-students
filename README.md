@@ -109,6 +109,18 @@ Each laboratory includes its own network topology, configurations, practical imp
 
 **University manual:** Communication Systems – Laboratory 07, “Load Balancing and High Availability”. The repository uses Lab 08 because Lab 06 and Lab 07 are already assigned to DNS and File Access.
 
+### Lab 09 – Observability: Icinga 2, Grafana and Netdata
+
+**Platform:** GNS3, Debian 12, Icinga 2, monitoring plugins, Netdata, Prometheus and Grafana
+
+- DNS and HTTP service checks from a dedicated monitoring node (MON).
+- Separate host/VIP reachability checks and application-level HTTP checks.
+- Controlled backend failure, hard-state alarm and recovery measurements.
+- Netdata metrics collection from FILE using Prometheus.
+- Grafana visualization of the collected metrics.
+
+**University manual:** Communication Systems – Laboratory 09, Elective 2, “Observability: Icinga 2, Grafana and Netdata”.
+
 ## Technologies and Tools
 
 - GNS3, Docker and QEMU
@@ -119,6 +131,8 @@ Each laboratory includes its own network topology, configurations, practical imp
 - BIND9 and Unbound
 - DNSSEC, SPF and DKIM
 - HAProxy, Keepalived and VRRPv3
+- Icinga 2 and monitoring plugins
+- Netdata, Prometheus and Grafana
 - Python and Scapy
 - Wireshark and tcpdump
 
@@ -128,7 +142,7 @@ Each laboratory has a separate directory containing its topology information, co
 
 ## Project Status
 
-Labs 01–08 are organized in this repository. Lab 08 covers Load Balancing and High Availability (Hochschule Anhalt Laboratory 07).
+Labs 01–09 are organized in this repository. Lab 09 covers Observability (Hochschule Anhalt Laboratory 09, Elective 2).
 
 ---
 
