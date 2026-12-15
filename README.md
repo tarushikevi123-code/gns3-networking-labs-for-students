@@ -128,7 +128,7 @@ Each laboratory has a separate directory containing its topology information, co
 
 ## Project Status
 
-Labs 01–07 are documented or maintained in this repository. Lab 08 (Load Balancing and High Availability) is being added.
+Labs 01–08 are organized in this repository. Lab 08 covers Load Balancing and High Availability (Hochschule Anhalt Laboratory 07).
 
 ---
 
