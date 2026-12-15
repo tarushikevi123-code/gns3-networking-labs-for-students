@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Lab 07 / Checkpoint C6 — Backend Server Configuration Script (Node: H2)
+# Lab 08 / Checkpoint C6 — Backend Server Configuration Script (Node: H2)
 # Node:
 #   H2 (2001:db8:10:2::10/64) : Docker container (non-systemd)
 # Role:
