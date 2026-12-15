@@ -65,8 +65,7 @@ The packet comparison recorded 144-byte UDP datagrams on the physical interface 
 
 - [Documentation](documentation/README.md) – C7 technical appendix and implementation notes.
 - [Configurations](configurations/README.md) – peer scripts and public-key references.
-- [Evidence](evidence/README.md) – screenshots and packet-capture evidence.
-- [Results](results/README.md) – handshake, reachability, failure and persistence results.
+
 - [Topology](topology/README.md) – underlay/overlay design and GNS3 project notes.
 
 ## 7. Optional Managed-Peer Comparison
