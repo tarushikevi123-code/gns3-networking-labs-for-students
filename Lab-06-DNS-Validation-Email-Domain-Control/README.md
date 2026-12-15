@@ -48,8 +48,6 @@ The DNS-01 challenge used offline test values and did not issue a public certifi
 
 - [Documentation](documentation/README.md) – technical report and evidence appendix.
 - [Configurations](configurations/README.md) – non-secret server and client configurations.
-- [Evidence](evidence/README.md) – screenshots and evidence index.
-- [Results](results/README.md) – test outcomes.
 - [Topology](topology/README.md) – addressing and GNS3 project information.
 
 ## 7. GNS3 Project
