@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Lab 07 / Checkpoint C6 — Unified IPv6 DNS & DNSSEC Configuration Script
+# Lab 08 / Checkpoint C6 — Unified IPv6 DNS & DNSSEC Configuration Script
 # Nodes:
 #   NS     (2001:db8:10:2::53) : Authoritative BIND9 primary + DNSSEC signing
 #   RES    (2001:db8:10:2::54) : Validating Unbound recursive resolver
