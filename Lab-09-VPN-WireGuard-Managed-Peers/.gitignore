@@ -1,0 +1,16 @@
+# WireGuard private keys (the lab stores private key files as "private")
+private
+*.private
+*.key
+wg-private
+privatekey
+id_ed25519
+id_rsa
+
+# Authentication tokens and local captures
+*.token
+*.pcap
+*.pcapng
+*.log
+outer.txt
+inner.txt
