@@ -1,8 +1,8 @@
 # Topology – Underlay and Overlay
 
 The lab starts from a copy of the C6 network. No changes are made to the existing R1–R2–R4 OSPFv3 routing design. Host-1 and ISP-LAB are the two WireGuard peers.
+<img width="1276" height="877" alt="image" src="https://github.com/user-attachments/assets/3c9cb81f-0b4e-4e56-91ba-43f9144adb92" />
 
-![Lab 09 WireGuard topology](topology.png)
 
 ## Underlay
 
