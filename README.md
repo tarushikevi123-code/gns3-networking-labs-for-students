@@ -109,17 +109,18 @@ Each laboratory includes its own network topology, configurations, practical imp
 
 **University manual:** Communication Systems – Laboratory 07, “Load Balancing and High Availability”. The repository uses Lab 08 because Lab 06 and Lab 07 are already assigned to DNS and File Access.
 
-### Lab 09 – Observability: Icinga 2, Grafana and Netdata
+### Lab 09 – VPN: WireGuard and Managed Peers
 
-**Platform:** GNS3, Debian 12, Icinga 2, monitoring plugins, Netdata, Prometheus and Grafana
+**Platform:** GNS3, Linux, WireGuard, tcpdump
 
-- DNS and HTTP service checks from a dedicated monitoring node (MON).
-- Separate host/VIP reachability checks and application-level HTTP checks.
-- Controlled backend failure, hard-state alarm and recovery measurements.
-- Netdata metrics collection from FILE using Prometheus.
-- Grafana visualization of the collected metrics.
+- IPv6 point-to-point encrypted overlay tunnel between Host-1 and ISP-LAB.
+- Curve25519 public/private key generation and peer authentication.
+- WireGuard AllowedIPs and host-route configuration.
+- Underlay and overlay packet inspection with tcpdump.
+- Controlled tunnel failure with fail-closed routing.
+- Persistent tunnel startup and key preservation after restart.
 
-**University manual:** Communication Systems – Laboratory 09, Elective 2, “Observability: Icinga 2, Grafana and Netdata”.
+**University manual:** Communication Systems – Laboratory 08, Elective 1, “VPN: WireGuard and Managed Peers”. The repository uses Lab 09 because Lab 08 is already assigned to Load Balancing and High Availability.
 
 ## Technologies and Tools
 
@@ -131,8 +132,7 @@ Each laboratory includes its own network topology, configurations, practical imp
 - BIND9 and Unbound
 - DNSSEC, SPF and DKIM
 - HAProxy, Keepalived and VRRPv3
-- Icinga 2 and monitoring plugins
-- Netdata, Prometheus and Grafana
+- WireGuard and VPN overlays
 - Python and Scapy
 - Wireshark and tcpdump
 
@@ -142,7 +142,7 @@ Each laboratory has a separate directory containing its topology information, co
 
 ## Project Status
 
-Labs 01–09 are organized in this repository. Lab 09 covers Observability (Hochschule Anhalt Laboratory 09, Elective 2).
+Labs 01–09 are organized in this repository. Lab 09 covers IPv6 WireGuard VPN (Hochschule Anhalt Laboratory 08, Elective 1).
 
 ---
 
