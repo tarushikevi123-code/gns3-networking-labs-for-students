@@ -96,6 +96,19 @@ Each laboratory includes its own network topology, configurations, practical imp
 
 **University manual:** Communication Systems – Laboratory 06, “File Access: WebDAV, SFTP and SMB”. The repository uses Lab 07 because Lab 06 is already assigned to the DNS laboratory.
 
+### Lab 08 – Load Balancing and High Availability
+
+**Platform:** GNS3, QEMU, Debian 12, HAProxy, Keepalived and FRRouting (FRR)
+
+- IPv6 Layer-7 load balancing with HAProxy.
+- Two HTTP backends with distinct response markers.
+- Round-robin scheduling and backend health checks.
+- Shared virtual IPv6 address managed by VRRPv3.
+- Backend outage and recovery testing.
+- High-availability frontend configuration using Keepalived.
+
+**University manual:** Communication Systems – Laboratory 07, “Load Balancing and High Availability”. The repository uses Lab 08 because Lab 06 and Lab 07 are already assigned to DNS and File Access.
+
 ## Technologies and Tools
 
 - GNS3, Docker and QEMU
@@ -114,7 +127,7 @@ Each laboratory has a separate directory containing its topology information, co
 
 ## Project Status
 
-Labs 01–06 are documented or maintained in this repository. Lab 07 (File Access: WebDAV, SFTP and SMB) is being added.
+Labs 01–06 are documented or maintained in this repository. Lab 08 (Load Balancing and High Availability) is being added.
 
 ---
 
