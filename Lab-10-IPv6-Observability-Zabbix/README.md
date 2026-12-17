@@ -20,7 +20,8 @@ The project demonstrates why a reachable virtual IP does not necessarily mean th
 
 The C6 GNS3 topology is retained. The Ubuntu monitoring VM is connected to the service LAN through a VMware host-only network (VMnet2) and the GNS3 VM Cloud node. The Cloud node uses the GNS3 VM's `eth1` interface connected to SW2.
 
-![Lab 10 IPv6 observability topology](topology/topology.png)
+<img width="1242" height="807" alt="image" src="https://github.com/user-attachments/assets/ef7e1549-8c71-46db-9b07-252767ffd953" />
+
 
 MON uses the internal DNS resolver RES for `campus.test` while retaining its normal Internet DNS on the separate management interface. The monitored service name resolves to the shared HAProxy VIP, not to an individual backend.
 
@@ -92,7 +93,6 @@ The implementation required several corrections:
 
 - [Documentation](documentation/README.md) – final 10-page Zabbix 8.0.0 appendix.
 - [Configurations](configurations/README.md) – Ubuntu split DNS, Zabbix items/triggers and backend marker notes.
-- [Evidence](evidence/README.md) – screenshots from the appendix.
 - [Results](results/README.md) – four-stage test matrix and event timeline.
 - [Topology](topology/README.md) – GNS3/VMware connection and addressing.
 
@@ -101,5 +101,3 @@ The implementation required several corrections:
 The university manual presents Icinga 2 as its core active-check implementation and Netdata/Prometheus/Grafana as an extension. This submission uses Zabbix 8.0.0 for the active host and HTTP monitoring checks, with instructor approval. The appendix does not claim that the separate Netdata/Prometheus/Grafana extension was deployed.
 
 The monitoring VM is an Ubuntu VMware guest connected through VMnet2 and a GNS3 Cloud node, rather than a Debian 12 QEMU guest as described in the manual. This implementation difference is documented for reproducibility.
-
-Do not upload passwords, API tokens, private keys or Zabbix database credentials.
