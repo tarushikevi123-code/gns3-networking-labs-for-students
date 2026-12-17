@@ -122,6 +122,19 @@ Each laboratory includes its own network topology, configurations, practical imp
 
 **University manual:** Communication Systems – Laboratory 08, Elective 1, “VPN: WireGuard and Managed Peers”. The repository uses Lab 09 because Lab 08 is already assigned to Load Balancing and High Availability.
 
+### Lab 10 – IPv6 Observability and Service Health Monitoring (Zabbix 8.0.0)
+
+**Platform:** GNS3, Ubuntu VM, Zabbix 8.0.0, HAProxy, IPv6 and split DNS
+
+- Server-side ICMPv6 monitoring of the HAProxy virtual IP.
+- HTTP monitoring through the DNS name `web.campus.test:8080`.
+- Independent Layer-3 and Layer-7 triggers with three-failure evaluation.
+- Four-stage testing: baseline, one backend down, both backends down and recovery.
+- Root-cause troubleshooting for GNS3 Cloud bridging, split DNS, HTTP port and backend marker service.
+- Timestamped Zabbix problem and recovery evidence.
+
+**University manual:** Communication Systems – Laboratory 09, Elective 2, “Observability: Icinga 2, Grafana and Netdata”. This portfolio implementation uses the instructor-approved Zabbix 8.0.0 alternative for active service monitoring.
+
 ## Technologies and Tools
 
 - GNS3, Docker and QEMU
@@ -133,6 +146,7 @@ Each laboratory includes its own network topology, configurations, practical imp
 - DNSSEC, SPF and DKIM
 - HAProxy, Keepalived and VRRPv3
 - WireGuard and VPN overlays
+- Zabbix 8.0.0
 - Python and Scapy
 - Wireshark and tcpdump
 
@@ -142,7 +156,7 @@ Each laboratory has a separate directory containing its topology information, co
 
 ## Project Status
 
-Labs 01–09 are organized in this repository. Lab 09 covers IPv6 WireGuard VPN (Hochschule Anhalt Laboratory 08, Elective 1).
+Labs 01–10 are organized in this repository. Lab 10 covers IPv6 Observability and Service Health Monitoring using Zabbix 8.0.0.
 
 ---
 

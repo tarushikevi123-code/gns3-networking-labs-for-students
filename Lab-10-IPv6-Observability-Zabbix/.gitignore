@@ -1,0 +1,22 @@
+# Secrets and credentials
+*.key
+*.private
+*.pem
+*.p12
+*.pfx
+*.token
+*.credentials
+*.cred
+.env
+.env.*
+
+# Zabbix database dumps and private exports
+*.sql
+*.sql.gz
+*.bak
+
+# Local logs and captures
+*.log
+*.pcap
+*.pcapng
+*.tmp
