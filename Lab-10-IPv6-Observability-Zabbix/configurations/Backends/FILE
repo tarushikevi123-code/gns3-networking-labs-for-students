@@ -1,0 +1,42 @@
+#!/bin/sh
+set -eu
+
+# 1. Auto-detect the network interface (works for eth0 or ens3)
+IFACE=$(ip -o link show | awk -F': ' '$2 != "lo" {sub(/@.*/, "", $2); print $2; exit}')
+
+# 2. Set the static IPv6 address and default gateway
+sysctl -w net.ipv6.conf.all.disable_ipv6=0 net.ipv6.conf.default.disable_ipv6=0 >/dev/null
+ip link set lo up
+ip link set "$IFACE" up
+ip -6 addr replace 2001:db8:10:2::60/64 dev "$IFACE"
+ip -6 route replace default via 2001:db8:10:2::1 dev "$IFACE"
+sleep 2
+
+# 3. Create the "FILE" webpage (5 bytes including newline)
+mkdir -p /srv/c6-marker
+printf 'FILE\n' > /srv/c6-marker/index.html
+
+# 4. Create the systemd service (runs Python's HTTP server on port 8081)
+cat <<'EOF' > /etc/systemd/system/c6-marker.service
+[Unit]
+Description=Lab 07 HTTP Marker Server (FILE)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8081 --bind 2001:db8:10:2::60 --directory /srv/c6-marker
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# 5. Enable at boot and start (restarts cleanly if it already existed)
+systemctl daemon-reload
+systemctl enable c6-marker.service
+systemctl restart c6-marker.service
+sleep 1
+
+# 6. Check the address, port 8081, and HTTP reply
+ip -6 -br addr show dev "$IFACE"
+ss -tlnp | grep ':8081'
+python3 -c "import urllib.request; print(urllib.request.urlopen('http://[2001:db8:10:2::60]:8081/', timeout=3).read().decode().strip())"
