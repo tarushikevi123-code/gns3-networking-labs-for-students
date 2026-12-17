@@ -1,0 +1,121 @@
+k#!/bin/sh
+set -eu
+
+# ==============================================================================
+# 1. SCRIPT HEADER AND PRE-FLIGHT CHECKS
+# Starts in strict mode (set -eu), verifies root privileges, and exits early
+# if socat is not installed.
+# ==============================================================================
+
+[ "$(id -u)" -eq 0 ] || { echo "Error: run this script as root." >&2; exit 1; }
+command -v socat >/dev/null 2>&1 || { echo "Error: socat is not installed." >&2; exit 1; }
+
+# ==============================================================================
+# 2. PERSISTENT IPV6 ADDRESSING SCRIPT
+# Writes /root/configure-ipv6.sh to enable IPv6, bring up lo and eth0, assign
+# 2001:db8:10:2::10/64, and set the default route via 2001:db8:10:2::1, then
+# runs it immediately.
+# ==============================================================================
+
+cat <<'EOF' > /root/configure-ipv6.sh
+#!/bin/sh
+set -eu
+
+sysctl -w net.ipv6.conf.all.disable_ipv6=0
+sysctl -w net.ipv6.conf.default.disable_ipv6=0
+
+ip link set lo up
+ip link set eth0 up
+
+ip -6 addr replace 2001:db8:10:2::10/64 dev eth0
+ip -6 route replace default via 2001:db8:10:2::1 dev eth0
+EOF
+chmod +x /root/configure-ipv6.sh
+/root/configure-ipv6.sh
+sleep 1
+
+# ==============================================================================
+# 3. CLEAN /etc/network/interfaces
+# Keeps a one-time backup at /etc/network/interfaces.bak, then resets the file
+# to loopback-only so the stray script no longer triggers ifup parse errors.
+# ==============================================================================
+
+if [ -f /etc/network/interfaces ] && [ ! -f /etc/network/interfaces.bak ]; then
+    cp /etc/network/interfaces /etc/network/interfaces.bak
+fi
+mkdir -p /etc/network
+cat <<'EOF' > /etc/network/interfaces
+auto lo
+iface lo inet loopback
+EOF
+
+# ==============================================================================
+# 4. STATIC MARKER FILE
+# Creates /srv/c6-marker/index.html containing H2 for directory parity with FILE.
+# ==============================================================================
+
+mkdir -p /srv/c6-marker
+printf 'H2\n' > /srv/c6-marker/index.html
+
+# ==============================================================================
+# 5. HTTP/1.0 MARKER RESPONDER SCRIPT
+# Creates /usr/local/bin/h2-marker.sh (replaces Python since python3 is missing
+# on Host-2) to reply HTTP/1.0 200 OK with the 3-byte H2\n body, or headers
+# only on HEAD requests.
+# ==============================================================================
+
+cat <<'EOF' > /usr/local/bin/h2-marker.sh
+#!/bin/sh
+CR=$(printf '\r')
+IFS= read -r req || exit 0
+while IFS= read -r line; do
+    line=${line%"$CR"}
+    [ -z "$line" ] && break
+done
+case "$req" in
+    HEAD\ *)
+        printf 'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 3\r\nConnection: close\r\n\r\n'
+        ;;
+    *)
+        printf 'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 3\r\nConnection: close\r\n\r\nH2\n'
+        ;;
+esac
+EOF
+chmod 755 /usr/local/bin/h2-marker.sh
+
+# ==============================================================================
+# 6. RESTART THE SOCAT LISTENER ON PORT 8081
+# Stops any existing socat listener on port 8081 (safe to re-run), then launches
+# a fresh IPv6 listener bound to [2001:db8:10:2::10]:8081 in the background.
+# ==============================================================================
+
+if command -v pkill >/dev/null 2>&1; then
+    pkill -f '[T]CP6-LISTEN:8081' >/dev/null 2>&1 || true
+    sleep 1
+fi
+nohup socat TCP6-LISTEN:8081,bind='[2001:db8:10:2::10]',reuseaddr,fork EXEC:/usr/local/bin/h2-marker.sh </dev/null >/var/log/c6-marker.log 2>&1 &
+sleep 1
+
+# ==============================================================================
+# 7. VERIFY ADDRESSING, LISTENING SOCKET, AND HTTP RESPONSE
+# Prints eth0's IPv6 address and default route, verifies port 8081 is open
+# (showing /var/log/c6-marker.log on failure), and tests locally with curl.
+# ==============================================================================
+
+echo "=== IPv6 Address & Default Route ==="
+ip -6 -br addr show dev eth0
+ip -6 route show default
+
+echo "=== Listening Socket (Port 8081) ==="
+if ! ss -tlnp | grep ':8081'; then
+    echo "Error: socat is not listening on port 8081." >&2
+    cat /var/log/c6-marker.log >&2 || true
+    exit 1
+fi
+
+echo "=== Local Marker Test ==="
+if command -v curl >/dev/null 2>&1; then
+    curl -6 --noproxy '*' -fsS http://[2001:db8:10:2::10]:8081/
+else
+    echo "curl not installed; verify from Ubuntu-MON instead."
+fi
